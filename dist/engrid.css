@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Thursday, November 26, 2026 @ 12:51:24 ET
+ *  Date: Monday, November 30, 2026 @ 13:57:52 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -15214,10 +15214,18 @@ body[data-engrid-debug]:before{
   min-width:24px;
 }
 [data-engrid-theme=tnc] .e164-phone__flag{
+  background-image:url(https://aaf1a18515da0e792f78-c27fdabe952dfc357fe25ebf5c8897ee.ssl.cf5.rackcdn.com/2246/e164-phone-flags.svg?v=1796063355000);
+  background-repeat:no-repeat;
+  background-size:100% auto;
+  color:#0000;
   flex:0 0 24px;
+  font-size:0;
+  overflow:hidden;
   width:24px;
 }
-[data-engrid-theme=tnc] .e164-phone__flag--failed{
+[data-engrid-theme=tnc] .e164-phone--no-flags .e164-phone__flag,[data-engrid-theme=tnc] .e164-phone__flag--missing{
+  background-image:none;
+  color:inherit;
   flex-basis:auto;
   font-size:11px;
   font-weight:600;
@@ -15225,13 +15233,6 @@ body[data-engrid-debug]:before{
   min-width:24px;
   white-space:nowrap;
   width:auto;
-}
-[data-engrid-theme=tnc] .e164-phone__flag img,[data-engrid-theme=tnc] .e164-phone__flag picture,[data-engrid-theme=tnc] .e164-phone__selected-flag img,[data-engrid-theme=tnc] .e164-phone__selected-flag picture{
-  display:block;
-  height:16px;
-  max-width:100%;
-  object-fit:cover;
-  width:24px;
 }
 [data-engrid-theme=tnc] .e164-phone__arrow{
   border-left:4px solid #0000;

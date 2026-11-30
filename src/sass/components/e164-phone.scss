@@ -79,28 +79,26 @@
 .e164-phone__flag {
   flex: 0 0 24px;
   width: 24px;
-
-  &--failed {
-    flex-basis: auto;
-    width: auto;
-    min-width: 24px;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 16px;
-    white-space: nowrap;
-  }
+  overflow: hidden;
+  // The code text is only for the fallback below.
+  color: transparent;
+  font-size: 0;
+  background-image: url("https://aaf1a18515da0e792f78-c27fdabe952dfc357fe25ebf5c8897ee.ssl.cf5.rackcdn.com/2246/e164-phone-flags.svg?v=1796063355000");
+  background-repeat: no-repeat;
+  background-size: 100% auto;
 }
 
-.e164-phone__selected-flag,
-.e164-phone__flag {
-  picture,
-  img {
-    display: block;
-    width: 24px;
-    height: 16px;
-    max-width: 100%;
-    object-fit: cover;
-  }
+.e164-phone__flag--missing,
+.e164-phone--no-flags .e164-phone__flag {
+  flex-basis: auto;
+  width: auto;
+  min-width: 24px;
+  background-image: none;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
 }
 
 .e164-phone__arrow {

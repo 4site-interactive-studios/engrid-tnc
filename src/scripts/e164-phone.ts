@@ -1,5 +1,9 @@
 import { ENGrid, EnForm, EngridLogger } from "@4site/engrid-scripts";
-import { PHONE_COUNTRIES, PhoneCountry } from "./e164-phone-countries";
+import {
+  FLAG_SPRITE_CODES,
+  PHONE_COUNTRIES,
+  PhoneCountry,
+} from "./e164-phone-countries";
 
 interface SavedSubmission {
   pageId: string;
@@ -109,6 +113,7 @@ export class E164Phone {
     this.renderCountrySelector(fieldElement, input);
     this.addEventListeners(input);
     this.setSelectedCountry(this.selectedCountry);
+    this.checkFlagSprite();
 
     if (this.restoreFailedSubmission()) return;
     this.updateCountryFromNumber();
@@ -192,39 +197,41 @@ export class E164Phone {
     return item;
   }
 
+  // The code text shows only when there is no flag to show.
   private createFlag(country: PhoneCountry): HTMLSpanElement {
-    const wrapper = document.createElement("span");
-    wrapper.className = "e164-phone__flag";
-    wrapper.setAttribute("aria-hidden", "true");
+    const flag = document.createElement("span");
+    flag.className = "e164-phone__flag";
+    flag.setAttribute("aria-hidden", "true");
+    flag.textContent = country.code.toUpperCase();
 
-    const flagUrl = (height: number, format: string) =>
-      `https://flagcdn.com/h${height}/${country.code}.${format}`;
-    const picture = document.createElement("picture");
-    const webp = document.createElement("source");
-    webp.type = "image/webp";
-    webp.srcset = `${flagUrl(20, "webp")}, ${flagUrl(40, "webp")} 2x, ${flagUrl(
-      60,
-      "webp"
-    )} 3x`;
-    const png = document.createElement("source");
-    png.type = "image/png";
-    png.srcset = `${flagUrl(20, "png")}, ${flagUrl(40, "png")} 2x, ${flagUrl(
-      60,
-      "png"
-    )} 3x`;
-    const image = document.createElement("img");
-    image.src = flagUrl(20, "png");
-    image.alt = "";
-    image.width = 24;
-    image.height = 16;
-    image.setAttribute("loading", "lazy");
-    image.addEventListener("error", () => {
-      wrapper.classList.add("e164-phone__flag--failed");
-      wrapper.textContent = country.code.toUpperCase();
+    const spriteIndex = FLAG_SPRITE_CODES.indexOf(country.code);
+    if (spriteIndex === -1) {
+      flag.classList.add("e164-phone__flag--missing");
+    } else {
+      flag.style.backgroundPositionY = `${
+        (spriteIndex / (FLAG_SPRITE_CODES.length - 1)) * 100
+      }%`;
+    }
+    return flag;
+  }
+
+  // CSS backgrounds don't report load errors, so the sprite URL from the
+  // stylesheet is loaded once more to find out. A sprite that fails to load
+  // switches every flag to its code.
+  private checkFlagSprite() {
+    const flag = this.selectedFlag.querySelector(".e164-phone__flag");
+    if (!flag) return;
+    const spriteUrl = /url\("?(.+?)"?\)/.exec(
+      window.getComputedStyle(flag).backgroundImage
+    )?.[1];
+    if (!spriteUrl) return;
+
+    const sprite = new Image();
+    sprite.addEventListener("error", () => {
+      this.selector.classList.add("e164-phone--no-flags");
+      this.logger.log(`Unable to load flag sprite: ${spriteUrl}`);
     });
-    picture.append(webp, png, image);
-    wrapper.appendChild(picture);
-    return wrapper;
+    sprite.src = spriteUrl;
   }
 
   private setSelectedCountry(country: PhoneCountry) {

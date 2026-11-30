@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Thursday, November 26, 2026 @ 12:51:24 ET
+ *  Date: Monday, November 30, 2026 @ 13:57:52 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -35078,6 +35078,22 @@ const PHONE_COUNTRIES = COUNTRY_ROWS.map(([name, code, dialCode, trunkPrefix, pl
   trunkPrefix,
   placeholder
 }));
+
+// The flags in e164-phone-flags.svg, top to bottom. The sprite is uploaded to
+// EN, not built here, so a country added above shows its code until the
+// sprite is rebuilt with it and the code is added here in the same place.
+const FLAG_SPRITE_CODES = `
+  ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bl
+  bm bn bo bq br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv
+  cw cx cy cz de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb
+  gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im
+  in io iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li
+  lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu
+  mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl
+  pm pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sj sk sl sm sn
+  so sr ss st sv sx sy sz tc td tg th tj tk tl tm tn to tr tt tv tw tz ua ug
+  us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw
+`.trim().split(/\s+/);
 ;// CONCATENATED MODULE: ./src/scripts/e164-phone.ts
 
 
@@ -35169,6 +35185,7 @@ class E164Phone {
     this.renderCountrySelector(fieldElement, input);
     this.addEventListeners(input);
     this.setSelectedCountry(this.selectedCountry);
+    this.checkFlagSprite();
     if (this.restoreFailedSubmission()) return;
     this.updateCountryFromNumber();
     void this.setCountryFromIp();
@@ -35232,31 +35249,36 @@ class E164Phone {
     item.append(this.createFlag(country), name, dialCode);
     return item;
   }
+
+  // The code text shows only when there is no flag to show.
   createFlag(country) {
-    const wrapper = document.createElement("span");
-    wrapper.className = "e164-phone__flag";
-    wrapper.setAttribute("aria-hidden", "true");
-    const flagUrl = (height, format) => `https://flagcdn.com/h${height}/${country.code}.${format}`;
-    const picture = document.createElement("picture");
-    const webp = document.createElement("source");
-    webp.type = "image/webp";
-    webp.srcset = `${flagUrl(20, "webp")}, ${flagUrl(40, "webp")} 2x, ${flagUrl(60, "webp")} 3x`;
-    const png = document.createElement("source");
-    png.type = "image/png";
-    png.srcset = `${flagUrl(20, "png")}, ${flagUrl(40, "png")} 2x, ${flagUrl(60, "png")} 3x`;
-    const image = document.createElement("img");
-    image.src = flagUrl(20, "png");
-    image.alt = "";
-    image.width = 24;
-    image.height = 16;
-    image.setAttribute("loading", "lazy");
-    image.addEventListener("error", () => {
-      wrapper.classList.add("e164-phone__flag--failed");
-      wrapper.textContent = country.code.toUpperCase();
+    const flag = document.createElement("span");
+    flag.className = "e164-phone__flag";
+    flag.setAttribute("aria-hidden", "true");
+    flag.textContent = country.code.toUpperCase();
+    const spriteIndex = FLAG_SPRITE_CODES.indexOf(country.code);
+    if (spriteIndex === -1) {
+      flag.classList.add("e164-phone__flag--missing");
+    } else {
+      flag.style.backgroundPositionY = `${spriteIndex / (FLAG_SPRITE_CODES.length - 1) * 100}%`;
+    }
+    return flag;
+  }
+
+  // CSS backgrounds don't report load errors, so the sprite URL from the
+  // stylesheet is loaded once more to find out. A sprite that fails to load
+  // switches every flag to its code.
+  checkFlagSprite() {
+    const flag = this.selectedFlag.querySelector(".e164-phone__flag");
+    if (!flag) return;
+    const spriteUrl = /url\("?(.+?)"?\)/.exec(window.getComputedStyle(flag).backgroundImage)?.[1];
+    if (!spriteUrl) return;
+    const sprite = new Image();
+    sprite.addEventListener("error", () => {
+      this.selector.classList.add("e164-phone--no-flags");
+      this.logger.log(`Unable to load flag sprite: ${spriteUrl}`);
     });
-    picture.append(webp, png, image);
-    wrapper.appendChild(picture);
-    return wrapper;
+    sprite.src = spriteUrl;
   }
   setSelectedCountry(country) {
     if (this.input) this.input.placeholder = country.placeholder;

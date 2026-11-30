@@ -5,8 +5,8 @@ converts the number to E.164 format (`+12015550124`) when the form submits.
 The selector and list follow the TidyContact phone field. The number is
 reformatted, not validated.
 
-There are no dependencies. The only outside requests are the flag images and
-one IP lookup on the page's own domain.
+There are no runtime dependencies. The only requests are the flag sprite,
+uploaded to EN, and one IP lookup on the page's own domain.
 
 | Supporter enters      | Selector | EN receives     |
 |-----------------------|----------|-----------------|
@@ -27,6 +27,20 @@ changes.
 There is nothing to add. The selector appears on any page with
 `supporter.phoneNumber2` in a form block. Other phone fields, such as
 `supporter.phoneNumber`, are left alone.
+
+### Flag sprite
+
+The flags come from one SVG, `e164-phone-flags.svg`, uploaded once to EN's
+Uploaded Assets. It isn't kept in this repository. Its full EN URL is set on
+`.e164-phone__flag` in `src/sass/components/e164-phone.scss`. If the file is
+uploaded again, it gets a new `?v=` value, so update the URL to match.
+
+The sprite holds the 3x2 flags from
+[country-flag-icons](https://www.npmjs.com/package/country-flag-icons) 1.6.20
+(MIT), stacked top to bottom in the order of `FLAG_SPRITE_CODES` in
+`src/scripts/e164-phone-countries.ts`. The component finds each flag by its
+place in that list. A country that isn't in the list shows its code. To add
+one, rebuild the sprite with its flag at the matching place and upload it again.
 
 EN checks the phone field with its own regex before the number is converted.
 Make sure the field uses the regex in [EN's phone regex](#ens-phone-regex),
@@ -69,8 +83,9 @@ placeholders are the same as TidyContact's, in
 The field placeholder is an example number for the selected country:
 `(201) 555-0123` for the US, `07400 123456` for the UK.
 
-Flags load from flagcdn.com. If one fails to load, the two-letter country code
-(`GB`) shows in its place.
+If the [flag sprite](#flag-sprite) fails to load, or a country has no flag in
+it, the two-letter country code (`GB`) shows in place of the flag. A missing
+sprite also logs `Unable to load flag sprite` with `?debug=log`.
 
 ### Keyboard
 
@@ -230,6 +245,7 @@ storage is blocked, same-page errors still restore from memory.
 |---------------------------------------|-----------------------------------------------------|
 | `src/scripts/e164-phone.ts`           | The component, started in `src/index.ts`            |
 | `src/scripts/e164-phone-countries.ts` | Country names, dial codes, trunk prefixes, examples |
+|                                       | and the flag order in the sprite                    |
 | `src/sass/components/e164-phone.scss` | Selector and list styles                            |
 | `src/scripts/main.js`                 | `updatePlaceholder` skips the enhanced phone field  |
 
