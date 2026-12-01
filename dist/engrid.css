@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Monday, November 2, 2026 @ 10:55:07 ET
+ *  Date: Tuesday, December 1, 2026 @ 10:13:07 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -15150,6 +15150,56 @@ body[data-engrid-debug]:before{
   opacity:1;
   transform:translate(-50%, -50%);
   visibility:visible;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):not([data-engrid-page-type=e-card]) #floating-button,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):not([data-engrid-page-type=e-card]) #ot-sdk-btn-floating,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):not([data-engrid-page-type=e-card]) .content-footer,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):not([data-engrid-page-type=e-card]) .content-header{
+  display:none !important;
+}
+html:has(>[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):not([data-engrid-page-type=e-card])){
+  background-color:initial;
+}
+
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) .body-banner,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) .body-bannerOverlay,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) .body-footer,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) .body-footerOutside,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) .body-header,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) .body-headerOutside,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) .body-side,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) .content-preFooter{
+  display:none !important;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) form>.en__component--advrow{
+  display:block;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) form>.en__component--advrow>.body-bottom,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) form>.en__component--advrow>.body-main,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) form>.en__component--advrow>.body-title,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) form>.en__component--advrow>.body-top{
+  border:none;
+  margin-left:0;
+  margin-right:0;
+  max-width:none;
+  overflow-x:clip;
+  padding-left:0 !important;
+  padding-right:0 !important;
+  width:auto;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) form>.en__component--advrow>.body-title,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]) form>.en__component--advrow>.body-top{
+  padding-top:0 !important;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event])[data-engrid-layout=centercenter1col]:not([data-engrid-subtheme]) .body-title{
+  --h1_color:var(--default_color);
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event])[data-engrid-layout=centercenter1col]:not([data-engrid-subtheme]) .body-top{
+  color:var(--default_color);
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event])[data-engrid-layout=centercenter1col]:not([data-engrid-subtheme]) .body-top a{
+  color:var(--a_color);
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]):not([data-engrid-thank-you=true]) .body-bottom,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]):not([data-engrid-thank-you=true]) .body-title,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]):not([data-engrid-thank-you=true]) .body-top{
+  display:none !important;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]):not([data-engrid-thank-you=true]) form>.en__component--advrow>.body-main{
+  padding:0;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]):not([data-engrid-thank-you=true]) form>.en__component--advrow>.body-main>:first-child{
+  margin-top:0;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]):not([data-engrid-thank-you=true]) .engrid__event-details-summary,[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]):not([data-engrid-thank-you=true]):is([data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget]) .body-main>:is(.en__component--copyblock,.en__component--widgetblock):has(~.en__component--formblock){
+  display:none;
+}
+[data-engrid-theme=tnc][data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme=multistep]):not([data-engrid-subtheme=one-step-lightbox]):is([data-engrid-page-type=donation],[data-engrid-page-type=advocacypetition],[data-engrid-page-type=emailtotarget],[data-engrid-page-type=event]):not([data-engrid-thank-you=true]) .engrid__event-details-summary+*{
+  margin-top:0;
 }
 
 [data-engrid-theme=tnc][data-engrid-multistep]{

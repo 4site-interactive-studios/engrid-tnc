@@ -1,0 +1,119 @@
+// ENgrid sets data-engrid-embedded="" inside an iframe and "true" via the
+// ?data-engrid-embedded=true URL parameter, so match on presence only.
+// The donation lightbox subthemes and e-cards have their own embedded styles.
+&[data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme="multistep"]):not([data-engrid-subtheme="one-step-lightbox"]):not([data-engrid-page-type="e-card"]) {
+  // Applies to every page in the embedded flow, including follow-up pages
+  // such as surveys, which can be any page type.
+  .content-header,
+  .content-footer,
+  #floating-button,
+  #ot-sdk-btn-floating {
+    display: none !important;
+  }
+
+  // The EN page template's inline styles give <html> a grey background,
+  // which would show around the page inside the iframe.
+  @at-root html:has(> &) {
+    background-color: transparent;
+  }
+}
+
+// Form and thank you pages show only their own content, full width and flush
+// with the iframe edges; the host page provides the surrounding content.
+&[data-engrid-embedded]:not(#en__pagebuilder):not([data-engrid-subtheme="multistep"]):not([data-engrid-subtheme="one-step-lightbox"]):is(
+    [data-engrid-page-type="donation"],
+    [data-engrid-page-type="advocacypetition"],
+    [data-engrid-page-type="emailtotarget"],
+    [data-engrid-page-type="event"]
+  ) {
+  .body-headerOutside,
+  .body-header,
+  .body-banner,
+  .body-bannerOverlay,
+  .body-side,
+  .body-footer,
+  .body-footerOutside,
+  .content-preFooter {
+    display: none !important;
+  }
+
+  // Stack the remaining sections in source order. The layouts' grid rows keep
+  // minimum heights even when their sections are hidden, and place sections
+  // side by side or in narrow centred columns.
+  form > .en__component--advrow {
+    display: block;
+
+    > .body-title,
+    > .body-top,
+    > .body-main,
+    > .body-bottom {
+      max-width: none;
+      width: auto;
+      margin-left: 0;
+      margin-right: 0;
+      border: none;
+      // Some layouts set side padding with !important at narrow widths.
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      // Form blocks use negative margins for field gutters, which would
+      // otherwise cause horizontal scrolling with no padding around them.
+      overflow-x: clip;
+    }
+
+    // Their top padding only separated them from the hidden banner.
+    > .body-title,
+    > .body-top {
+      padding-top: 0 !important;
+    }
+  }
+
+  // White text on a blue panel, and ENgrid makes the panel transparent when
+  // embedded.
+  &[data-engrid-layout="centercenter1col"]:not([data-engrid-subtheme]) {
+    .body-title {
+      --h1_color: var(--default_color);
+    }
+
+    .body-top {
+      color: var(--default_color);
+
+      a {
+        color: var(--a_color);
+      }
+    }
+  }
+
+  // Thank you pages keep their message and receipt, which live in the title,
+  // top, main and bottom sections. Form pages show only the form.
+  &:not([data-engrid-thank-you="true"]) {
+    .body-title,
+    .body-top,
+    .body-bottom {
+      display: none !important;
+    }
+
+    form > .en__component--advrow > .body-main {
+      padding: 0;
+
+      > :first-child {
+        margin-top: 0;
+      }
+    }
+
+    // Petition and email-to-target pages open the form with a thermometer and
+    // intro copy (pledge text, letter preview) that the host page provides.
+    &:is([data-engrid-page-type="advocacypetition"], [data-engrid-page-type="emailtotarget"])
+      .body-main
+      > :is(.en__component--copyblock, .en__component--widgetblock):has(~ .en__component--formblock) {
+      display: none;
+    }
+
+    .engrid__event-details-summary {
+      display: none;
+
+      + * {
+        margin-top: 0;
+      }
+    }
+  }
+}
