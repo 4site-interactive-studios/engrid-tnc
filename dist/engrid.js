@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 2, 2026 @ 07:41:44 ET
+ *  Date: Wednesday, December 2, 2026 @ 09:01:01 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -29764,6 +29764,25 @@ function setMobilePhoneDataSessionStorage(App) {
   }
   sessionStorage.setItem("mobilePhoneData", JSON.stringify(mobilePhoneData));
 }
+
+// analytics.js reports the event registration on the thank you page using
+// these opt-ins, then deletes the item on the next page load. So it has to be
+// written by the page right before the thank you page (the checkout page).
+function setEventDataSessionStorage(App) {
+  const eventData = {
+    firstName: App.getFieldValue("supporter.firstName"),
+    lastName: App.getFieldValue("supporter.lastName"),
+    address1: App.getFieldValue("supporter.address1"),
+    city: App.getFieldValue("supporter.city"),
+    state: App.getFieldValue("supporter.region"),
+    zipCode: App.getFieldValue("supporter.postcode"),
+    country: App.getFieldValue("supporter.country"),
+    phoneNumber: App.getFieldValue("supporter.phoneNumber2"),
+    isEmailOptInChecked: isOptedInToEmail(),
+    isMobileOptInChecked: hasMobilePhoneOptIn(App) || hasHomePhoneAsMobileOptIn(App)
+  };
+  sessionStorage.setItem("eventData", JSON.stringify(eventData));
+}
 function trackUrlParams() {
   const params = new URLSearchParams(location.search);
   const trackers = ["src", "vid", "vid2", "en_txn1", "en_txn2", "en_txn3", "en_txn4", "en_txn5", "en_txn7", "en_txn8", "en_txn9", "en_txn10"];
@@ -29785,6 +29804,9 @@ function trackFormSubmit(App, DonationAmount) {
     setDonationDataSessionStorage(App, DonationAmount);
   }
   setMobilePhoneDataSessionStorage(App);
+  if (App.getPageType() === "EVENT" && App.getPageNumber() < App.getPageCount() && App.getFieldValue("supporter.emailAddress") !== "") {
+    setEventDataSessionStorage(App);
+  }
   if (["ADVOCACY", "EMAILTOTARGET", "SURVEY"].includes(App.getPageType())) {
     trackSignupFormSubmit(App);
   }

@@ -149,6 +149,26 @@ function setMobilePhoneDataSessionStorage(App) {
   sessionStorage.setItem("mobilePhoneData", JSON.stringify(mobilePhoneData));
 }
 
+// analytics.js reports the event registration on the thank you page using
+// these opt-ins, then deletes the item on the next page load. So it has to be
+// written by the page right before the thank you page (the checkout page).
+function setEventDataSessionStorage(App) {
+  const eventData = {
+    firstName: App.getFieldValue("supporter.firstName"),
+    lastName: App.getFieldValue("supporter.lastName"),
+    address1: App.getFieldValue("supporter.address1"),
+    city: App.getFieldValue("supporter.city"),
+    state: App.getFieldValue("supporter.region"),
+    zipCode: App.getFieldValue("supporter.postcode"),
+    country: App.getFieldValue("supporter.country"),
+    phoneNumber: App.getFieldValue("supporter.phoneNumber2"),
+    isEmailOptInChecked: isOptedInToEmail(),
+    isMobileOptInChecked:
+      hasMobilePhoneOptIn(App) || hasHomePhoneAsMobileOptIn(App),
+  };
+  sessionStorage.setItem("eventData", JSON.stringify(eventData));
+}
+
 export function trackUrlParams() {
   const params = new URLSearchParams(location.search);
   const trackers = [
@@ -188,6 +208,14 @@ export function trackFormSubmit(App, DonationAmount) {
   }
 
   setMobilePhoneDataSessionStorage(App);
+
+  if (
+    App.getPageType() === "EVENT" &&
+    App.getPageNumber() < App.getPageCount() &&
+    App.getFieldValue("supporter.emailAddress") !== ""
+  ) {
+    setEventDataSessionStorage(App);
+  }
 
   if (["ADVOCACY", "EMAILTOTARGET", "SURVEY"].includes(App.getPageType())) {
     trackSignupFormSubmit(App);
