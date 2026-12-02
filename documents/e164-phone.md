@@ -76,12 +76,11 @@ response doesn't replace a country the supporter picked or one taken from a
 ## The country list
 
 United States, Canada and United Kingdom come first, then a divider, then 240
-other countries and territories in alphabetical order. The list, names and
-placeholders are the same as TidyContact's, in
-`src/scripts/e164-phone-countries.ts`.
+other countries and territories in alphabetical order. The list and names are
+the same as TidyContact's, in `src/scripts/e164-phone-countries.ts`.
 
-The field placeholder is an example number for the selected country:
-`(201) 555-0123` for the US, `07400 123456` for the UK.
+The field placeholder stays "Mobile / Phone (Optional)", or "Mobile / Phone*"
+when the field is required, whichever country is selected.
 
 If the [flag sprite](#flag-sprite) fails to load, or a country has no flag in
 it, the two-letter country code (`GB`) shows in place of the flag. A missing
@@ -244,10 +243,9 @@ storage is blocked, same-page errors still restore from memory.
 | File                                  | What it holds                                       |
 |---------------------------------------|-----------------------------------------------------|
 | `src/scripts/e164-phone.ts`           | The component, started in `src/index.ts`            |
-| `src/scripts/e164-phone-countries.ts` | Country names, dial codes, trunk prefixes, examples |
-|                                       | and the flag order in the sprite                    |
+| `src/scripts/e164-phone-countries.ts` | Country names, dial codes, trunk prefixes and the   |
+|                                       | flag order in the sprite                            |
 | `src/sass/components/e164-phone.scss` | Selector and list styles                            |
-| `src/scripts/main.js`                 | `updatePlaceholder` skips the enhanced phone field  |
 
 The component adds `e164-phone--enhanced` to the field's
 `.en__field__element` and `e164-phone--enhanced-form` to its form block, which

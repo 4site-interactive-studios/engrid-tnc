@@ -235,7 +235,6 @@ export class E164Phone {
   }
 
   private setSelectedCountry(country: PhoneCountry) {
-    if (this.input) this.input.placeholder = country.placeholder;
     if (this.button.dataset.countryCode === country.code) return;
 
     this.selectedCountry = country;
