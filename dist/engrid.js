@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 2, 2026 @ 05:49:55 ET
+ *  Date: Wednesday, December 2, 2026 @ 07:41:44 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -29582,19 +29582,104 @@ function _defineProperty(e, r, t) {
   }) : e[r] = t, e;
 }
 
+;// CONCATENATED MODULE: ./src/scripts/gdcp/config/gdcp-fields.ts
+const gdcpFields = [{
+  channel: "email",
+  dataFieldName: "supporter.emailAddress",
+  optInFieldNames: ["supporter.questions.848518",
+  // Stay Informed - Nature News
+  "supporter.questions.848520",
+  // 	Get Involved - Advocacy
+  "supporter.questions.848521",
+  // Get Involved - Events
+  "supporter.questions.848522",
+  // 	Get Involved - Membership
+  "supporter.questions.848523" // Get Involved - Volunteer
+  ],
+  gdcpFieldName: "engrid.gdcp-email",
+  // Don't edit this field
+  gdcpFieldHtmlLabel: `<span>I agree to receive email updates from The Nature Conservancy and understand I can unsubscribe at any time.</span>`,
+  gdcpFieldHtmlLabelEs: `<span>Acepto recibir noticias e información de The Nature Conservancy por correo electrónico y entiendo que puedo cancelar mi suscripción en cualquier momento.</span>`
+}, {
+  channel: "mobile_phone",
+  dataFieldName: "supporter.phoneNumber2",
+  optInFieldNames: ["supporter.questions.848527",
+  // Mobile Text Opt In
+  "supporter.questions.848528",
+  // Mobile Call Opt In
+  "supporter.questions.1952175",
+  // Interested in Mobile Text
+  "supporter.questions.2268563" // GDCP Dummy Mobile Phone Opt-In
+  ],
+  gdcpFieldName: "engrid.gdcp-mobile_phone",
+  // Don't edit this field
+  gdcpFieldHtmlLabel: `<span>By entering my mobile phone number and submitting this form, I agree to receive phone and text updates from The Nature Conservancy for the purposes of supporting and promoting its charitable initiatives at the mobile number I entered above. <em>Message & data rates may apply and message frequency varies. Text STOP to opt out or HELP for help.</em> <br> <a href="https://www.nature.org/en-us/about-us/who-we-are/accountability/mobile-terms-and-conditions/" target="_blank">Mobile Terms & Conditions</a> | <a href="https://www.nature.org/en-us/about-us/who-we-are/accountability/privacy-policy/" target="_blank">Privacy Statement</a>.</span>`,
+  gdcpFieldHtmlLabelEs: `<span>Al ingresar mi número de teléfono móvil y enviar este formulario, acepto recibir llamadas o mensajes de texto de The Nature Conservancy con el fin de apoyar y promover sus iniciativas benéficas, al número que he proporcionado.<em>Pueden aplicarse tarifas de mensajes y datos, y la frecuencia de los mensajes puede variar. Envía STOP para cancelar o HELP para obtener ayuda.</em> <br> <a href="https://www.nature.org/en-us/about-us/who-we-are/accountability/mobile-terms-and-conditions/" target="_blank">Términos y Condiciones Móviles</a> | <a href="https://www.nature.org/en-us/about-us/who-we-are/accountability/privacy-policy/" target="_blank">Declaración de Privacidad</a>.</span>`
+}, {
+  channel: "home_phone",
+  dataFieldName: "supporter.phoneNumber",
+  optInFieldNames: ["supporter.questions.894263" // Home Phone Opt In
+  ],
+  gdcpFieldName: "engrid.gdcp-home_phone",
+  // Don't edit this field
+  gdcpFieldHtmlLabel: `<span>I give The Nature Conservancy permission to contact me by phone.</span>`,
+  gdcpFieldHtmlLabelEs: `<span>I give The Nature Conservancy permission to contact me by phone.</span>`
+}, {
+  channel: "postal_mail",
+  dataFieldName: "supporter.postcode",
+  optInFieldNames: ["supporter.questions.1984598" // GDCP Dummy Postal Mail Opt-In
+  ],
+  gdcpFieldName: "engrid.gdcp-postal_mail",
+  // Don't edit this field
+  gdcpFieldHtmlLabel: `<span>The Nature Conservancy can send me updates about its work and other information by mail.</span>`,
+  gdcpFieldHtmlLabelEs: `<span>The Nature Conservancy puede enviarme información sobre su trabajo y otras novedades por correo postal.</span>`
+}];
 ;// CONCATENATED MODULE: ./src/scripts/tracking.js
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-/**
- * @typedef {Object} Window
- * @property {Object} utag
- * @property {Object} utag_data
- * @property {String} utag_data.page_name
- * @property {Object} pageJson
- * @property {String} pageJson.pageType
- */
 
+
+// ---------------------------------------------------------------------------
+// Opt-ins
+// ---------------------------------------------------------------------------
+
+// GDCP mirrors its visible consent checkboxes onto these EN opt-in
+// questions, so reading them from the GDCP config keeps tracking in step
+// with whichever questions are actually on the form.
+/** @param {"email" | "mobile_phone"} channel */
+function isOptedIn(channel) {
+  const {
+    optInFieldNames
+  } = gdcpFields.find(field => field.channel === channel);
+  return optInFieldNames.some(name => {
+    /** @type {HTMLInputElement | null} */
+    const el = document.querySelector(`[name="${name}"]`);
+    return !!el && el.checked;
+  });
+}
+function isOptedInToEmail() {
+  return isOptedIn("email");
+}
+function isOptedInToMobilePhone() {
+  return isOptedIn("mobile_phone");
+}
+function hasMobilePhoneOptIn(App) {
+  return isOptedInToMobilePhone() && App.getFieldValue("supporter.phoneNumber2") !== "";
+}
+
+// Some forms use the home phone field as the mobile number.
+function hasHomePhoneAsMobileOptIn(App) {
+  /** @type {HTMLInputElement | null} */
+  const homePhoneAsMobileOptIn = App.getField("supporter.questions.891102");
+  return !!homePhoneAsMobileOptIn && homePhoneAsMobileOptIn.checked && App.getFieldValue("supporter.phoneNumber") !== "";
+}
+
+// ---------------------------------------------------------------------------
+// Tealium
+// ---------------------------------------------------------------------------
+
+// Tealium maps each event_name to Adobe Analytics events (event5, event8…).
 function trackEvent(eventName, eventData) {
   if (typeof utag !== "undefined") {
     utag.link(_objectSpread({
@@ -29616,6 +29701,20 @@ function trackEvent(eventName, eventData) {
     }
   }
 }
+
+// Tealium (utag_data) isn't loaded on every page — notably the QCB
+// data-capture iframes processed by the IframeQueue.
+function isTealiumDataLoaded() {
+  return typeof utag_data !== "undefined";
+}
+function getFormName() {
+  return isTealiumDataLoaded() ? utag_data.page_name.slice(0, -2) : "";
+}
+
+// ---------------------------------------------------------------------------
+// Session data read by the separate analytics.js script on later pages
+// ---------------------------------------------------------------------------
+
 function setDonationDataSessionStorage(App, DonationAmount) {
   const donationData = {};
   donationData.productId = utag_data.page_name.slice(0, -2);
@@ -29626,21 +29725,16 @@ function setDonationDataSessionStorage(App, DonationAmount) {
   donationData.emailAddress = App.getFieldValue("supporter.emailAddress");
   donationData.originalDonationAmount = DonationAmount.getInstance().amount;
   donationData.extraAmount = 0;
-  // New donationData fields for Google Ads Enhanced Conversions
   donationData.firstName = App.getFieldValue("supporter.firstName");
   donationData.lastName = App.getFieldValue("supporter.lastName");
   donationData.address1 = App.getFieldValue("supporter.address1");
   donationData.city = App.getFieldValue("supporter.city");
   donationData.country = App.getFieldValue("supporter.country");
   donationData.phoneNumber = App.getFieldValue("supporter.phoneNumber2");
-  donationData.isEmailOptInChecked = ["supporter.questions.848518", "supporter.questions.848520", "supporter.questions.848521", "supporter.questions.848522", "supporter.questions.848523"].some(field => {
-    /** @type {HTMLInputElement} */
-    const el = App.getField(field);
-    return el && el.checked;
-  });
+  donationData.isEmailOptInChecked = isOptedInToEmail();
 
+  // Fee cover adds 3% on top, so report it separately from the gift amount.
   /** @type {HTMLInputElement} */
-  //If fee cover is checked, set extra amount to 3% of donation amount and subtract from original donation amount
   const feeCoverCheckbox = App.getField("transaction.feeCover");
   if (feeCoverCheckbox && feeCoverCheckbox.checked) {
     donationData.extraAmount = (DonationAmount.getInstance().amount * 0.03).toFixed(2);
@@ -29652,122 +29746,23 @@ function setDonationDataSessionStorage(App, DonationAmount) {
   }
   sessionStorage.setItem("donationData", JSON.stringify(donationData));
 }
-function trackFormSubmit(App, DonationAmount) {
-  //Donation page submits
-  if (App.getPageType() === "DONATION" && App.getPageNumber() === 1) {
-    setDonationDataSessionStorage(App, DonationAmount);
-  }
 
-  //Mobile phone data (for "F32 - Real Time SMS Push" script - opts user into SMS via API)
+// Also read by the "F32 - Real Time SMS Push" script, which opts the
+// supporter into SMS via API.
+function setMobilePhoneDataSessionStorage(App) {
   /** @type {HTMLInputElement} */
   const mobilePhoneNumber = App.getField("supporter.phoneNumber2");
-  if (mobilePhoneNumber) {
-    const mobilePhoneData = {};
-    mobilePhoneData.phoneNumber = mobilePhoneNumber.value;
-    /** @type {HTMLInputElement} */
-    const mobilePhoneOptIn = App.getField("supporter.questions.848527") || App.getField("supporter.questions.1952175") || App.getField("supporter.questions.2268563");
-    if (mobilePhoneOptIn && mobilePhoneOptIn.checked) {
-      mobilePhoneData.optIn = "Y";
-    }
-    sessionStorage.setItem("mobilePhoneData", JSON.stringify(mobilePhoneData));
+  if (!mobilePhoneNumber) {
+    return;
   }
-
-  //Track ETT, petition, survey and data capture submits
-  if (["ADVOCACY", "EMAILTOTARGET", "SURVEY"].includes(App.getPageType())) {
-    if (App.getFieldValue("supporter.emailAddress") === "") {
-      return;
-    }
-
-    // Tealium (utag_data) isn't loaded on every page type — notably,
-    // the QCB data-capture iframes processed by the IframeQueue
-    // don't include it. Bail out cleanly instead of throwing
-    // ReferenceError, which would abort the form submission.
-    if (typeof utag_data === "undefined") {
-      return;
-    }
-    let utagData = {};
-    utagData.form_type = pageJson.pageType;
-    utagData.form_name = utag_data.page_name.slice(0, -2);
-    utagData.action_id = utag_data.form_name;
-    utagData.action_type = pageJson.pageType;
-    utagData.zip_code = App.getFieldValue("supporter.postcode");
-    utagData.email_signup_location = pageJson.pageType;
-
-    // New utag variables fields for Google Ads Enhanced Conversions for ETT & PET
-    utagData.const_first = App.getFieldValue("supporter.firstName");
-    utagData.const_last = App.getFieldValue("supporter.lastName");
-    utagData.const_address = App.getFieldValue("supporter.address1");
-    utagData.const_city = App.getFieldValue("supporter.city");
-    utagData.customer_state = App.getFieldValue("supporter.region");
-    utagData.customer_postal_code = App.getFieldValue("supporter.postcode");
-    utagData.customer_country = App.getFieldValue("supporter.country");
-    utagData.const_phone = App.getFieldValue("supporter.phoneNumber2");
-    const eventName = getSubmitEventName(App);
-    if (eventName === "frm_emt_txt_submit" || eventName === "frm_emt_emo_txt_submit") {
-      utagData.text_signup_location = pageJson.pageType;
-    }
-    trackEvent(eventName, utagData);
+  const mobilePhoneData = {};
+  mobilePhoneData.phoneNumber = mobilePhoneNumber.value;
+  /** @type {HTMLInputElement} */
+  const mobilePhoneOptIn = App.getField("supporter.questions.848527") || App.getField("supporter.questions.1952175") || App.getField("supporter.questions.2268563");
+  if (mobilePhoneOptIn && mobilePhoneOptIn.checked) {
+    mobilePhoneData.optIn = "Y";
   }
-}
-function getSubmitEventName(App) {
-  const isOptedInToPhone = ["supporter.questions.848528", "supporter.questions.1952175", "supporter.questions.848527", "supporter.questions.891102"].some(field => {
-    /** @type {HTMLInputElement} */
-    const el = App.getField(field);
-    return el && el.checked && App.getFieldValue("supporter.phoneNumber2") !== "" || el && el.checked && field.split(".")[2] === "891102" && App.getFieldValue("supporter.phoneNumber");
-  });
-  const isOptedInToEmail = ["supporter.questions.848518", "supporter.questions.848520", "supporter.questions.848521", "supporter.questions.848522", "supporter.questions.848523"].some(field => {
-    /** @type {HTMLInputElement} */
-    const el = App.getField(field);
-    return el && el.checked;
-  });
-  if (isOptedInToEmail && isOptedInToPhone) {
-    return "frm_emt_emo_txt_submit";
-  }
-  if (isOptedInToPhone) {
-    return "frm_emt_txt_submit";
-  }
-  if (isOptedInToEmail) {
-    return "frm_emt_emo_submit";
-  }
-  return "frm_emt_submit";
-}
-function trackFormErrors() {
-  setTimeout(() => {
-    let invalidFields = "";
-    let errors = "";
-
-    // Gather invalid fields and error messages
-    document.querySelectorAll(".en__field--validationFailed").forEach(el => {
-      if (el.querySelector(".en__field__error")) {
-        invalidFields += `${el.querySelector(".en__field__input").getAttribute("name")}|`;
-        errors += `${el.querySelector(".en__field__error").textContent}|`;
-      }
-    });
-
-    // Fire tracking if errors were found
-    if (invalidFields !== "") {
-      trackEvent("form_error", {
-        form_field_error_field: invalidFields.slice(0, -1),
-        form_field_error_value: errors.slice(0, -1),
-        // Tealium isn't loaded on every page (e.g. QCB iframes);
-        // fall back to empty string instead of throwing.
-        form_name: typeof utag_data !== "undefined" ? utag_data.page_name.slice(0, -2) : "",
-        form_type: pageJson.pageType
-      });
-    }
-  }, 500);
-}
-function trackProcessingErrors(App) {
-  const errorList = document.querySelector(".en__errorList");
-  if (errorList && errorList.textContent.trim() !== "") {
-    trackEvent("form_error", {
-      form_field_error_field: "payment error",
-      form_field_error_value: "payment error",
-      payment_type: App.getPaymentType(),
-      form_name: typeof utag_data !== "undefined" ? utag_data.page_name.slice(0, -2) : "",
-      form_type: pageJson.pageType
-    });
-  }
+  sessionStorage.setItem("mobilePhoneData", JSON.stringify(mobilePhoneData));
 }
 function trackUrlParams() {
   const params = new URLSearchParams(location.search);
@@ -29780,8 +29775,136 @@ function trackUrlParams() {
   });
   sessionStorage.setItem("visitData", JSON.stringify(visitData));
 }
+
+// ---------------------------------------------------------------------------
+// Form submit tracking
+// ---------------------------------------------------------------------------
+
+function trackFormSubmit(App, DonationAmount) {
+  if (App.getPageType() === "DONATION" && App.getPageNumber() === 1) {
+    setDonationDataSessionStorage(App, DonationAmount);
+  }
+  setMobilePhoneDataSessionStorage(App);
+  if (["ADVOCACY", "EMAILTOTARGET", "SURVEY"].includes(App.getPageType())) {
+    trackSignupFormSubmit(App);
+  }
+}
+
+// ETT, petition, survey, quiz and data capture submits.
+function trackSignupFormSubmit(App) {
+  // Bail out instead of throwing a ReferenceError, which would abort the
+  // form submission.
+  if (!isTealiumDataLoaded()) {
+    return;
+  }
+  const signup = getSignupSubmission(App);
+  if (signup) {
+    trackEvent(signup.eventName, signup.data);
+    return;
+  }
+  if (isFinalQuizStep(App)) {
+    trackEvent("form_submitted", {
+      form_type: pageJson.pageType,
+      form_name: getFormName()
+    });
+  }
+}
+function getSignupSubmission(App) {
+  // The quiz lead-gen modal's fields are part of the quiz step's form,
+  // and Quiz already tracks that signup when the modal is submitted.
+  const isSignupTrackedByQuizModal = document.querySelector(".modal--lead-gen") !== null;
+  if (App.getFieldValue("supporter.emailAddress") === "" || isSignupTrackedByQuizModal) {
+    return null;
+  }
+  const eventName = getSubmitEventName(App);
+  const isTextSignup = eventName === "frm_emt_txt_submit" || eventName === "frm_emt_emo_txt_submit";
+  const data = {
+    form_type: pageJson.pageType,
+    form_name: getFormName(),
+    action_id: utag_data.form_name,
+    action_type: pageJson.pageType,
+    zip_code: App.getFieldValue("supporter.postcode"),
+    email_signup_location: pageJson.pageType,
+    // Enhanced conversion fields
+    const_first: App.getFieldValue("supporter.firstName"),
+    const_last: App.getFieldValue("supporter.lastName"),
+    const_address: App.getFieldValue("supporter.address1"),
+    const_city: App.getFieldValue("supporter.city"),
+    customer_state: App.getFieldValue("supporter.region"),
+    customer_postal_code: App.getFieldValue("supporter.postcode"),
+    customer_country: App.getFieldValue("supporter.country"),
+    const_phone: App.getFieldValue("supporter.phoneNumber2")
+  };
+  if (isTextSignup) {
+    data.text_signup_location = pageJson.pageType;
+  }
+  return {
+    eventName,
+    data
+  };
+}
+function getSubmitEventName(App) {
+  const isOptedInToPhone = hasMobilePhoneOptIn(App) || hasHomePhoneAsMobileOptIn(App);
+  const isOptedInToEmailUpdates = isOptedInToEmail();
+  if (isOptedInToEmailUpdates && isOptedInToPhone) {
+    return "frm_emt_emo_txt_submit";
+  }
+  if (isOptedInToPhone) {
+    return "frm_emt_txt_submit";
+  }
+  if (isOptedInToEmailUpdates) {
+    return "frm_emt_emo_submit";
+  }
+  return "frm_emt_submit";
+}
+function isFinalQuizStep(App) {
+  return document.body.dataset.engridSubpagetype === "quiz" && App.getPageNumber() === App.getPageCount() - 1;
+}
+
+// ---------------------------------------------------------------------------
+// Error tracking
+// ---------------------------------------------------------------------------
+
+function trackFormErrors() {
+  // Waits for ENgrid's conditionally required error messages, which are
+  // themselves delayed until EN's messages have rendered.
+  setTimeout(() => {
+    let invalidFields = "";
+    let errors = "";
+    document.querySelectorAll(".en__field--validationFailed").forEach(el => {
+      if (el.querySelector(".en__field__error")) {
+        invalidFields += `${el.querySelector(".en__field__input").getAttribute("name")}|`;
+        errors += `${el.querySelector(".en__field__error").textContent}|`;
+      }
+    });
+    if (invalidFields !== "") {
+      trackEvent("form_error", {
+        form_field_error_field: invalidFields.slice(0, -1),
+        form_field_error_value: errors.slice(0, -1),
+        form_name: getFormName(),
+        form_type: pageJson.pageType
+      });
+    }
+  }, 500);
+}
+function trackProcessingErrors(App) {
+  const errorList = document.querySelector(".en__errorList");
+  if (errorList && errorList.textContent.trim() !== "") {
+    trackEvent("form_error", {
+      form_field_error_field: "payment error",
+      form_field_error_value: "payment error",
+      payment_type: App.getPaymentType(),
+      form_name: getFormName(),
+      form_type: pageJson.pageType
+    });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// User interaction tracking
+// ---------------------------------------------------------------------------
+
 function trackUserInteractions() {
-  // Track clicks on social share buttons
   document.querySelectorAll(".en__socialShare__image").forEach(el => {
     el.addEventListener("click", e => {
       trackEvent("social_share", {
@@ -29790,8 +29913,6 @@ function trackUserInteractions() {
       });
     });
   });
-
-  // Track clicks on footer links
   document.querySelectorAll(".main-page-footer a").forEach(el => {
     el.addEventListener("click", e => {
       trackEvent("footer_nav_click", {
@@ -29800,17 +29921,15 @@ function trackUserInteractions() {
     });
   });
 
-  // Track en upsell modal opening
+  // EN injects the sustainer upsell modal after load.
   const observer = new MutationObserver((mutationsList, observer) => {
     for (const mutation of mutationsList) {
       if (mutation.addedNodes) {
         mutation.addedNodes.forEach(node => {
           if (node.firstChild && node.firstChild.id === "en__upsellModal") {
-            //Track lightbox opened
             trackEvent("lightbox_impression", {
               lightbox_name: "sustainer upsell"
             });
-            //Track if 'yes' is clicked on lightbox
             document.getElementById("en__upsellModal__yes").addEventListener("click", () => {
               trackEvent("lightbox_click", {
                 lightbox_name: "sustainer upsell"
@@ -30814,58 +30933,6 @@ const customScript = function (App, DonationFrequency, DonationAmount) {
   }
   trackAutoRenewVia(App);
 };
-;// CONCATENATED MODULE: ./src/scripts/gdcp/config/gdcp-fields.ts
-const gdcpFields = [{
-  channel: "email",
-  dataFieldName: "supporter.emailAddress",
-  optInFieldNames: ["supporter.questions.848518",
-  // Stay Informed - Nature News
-  "supporter.questions.848520",
-  // 	Get Involved - Advocacy
-  "supporter.questions.848521",
-  // Get Involved - Events
-  "supporter.questions.848522",
-  // 	Get Involved - Membership
-  "supporter.questions.848523" // Get Involved - Volunteer
-  ],
-  gdcpFieldName: "engrid.gdcp-email",
-  // Don't edit this field
-  gdcpFieldHtmlLabel: `<span>I agree to receive email updates from The Nature Conservancy and understand I can unsubscribe at any time.</span>`,
-  gdcpFieldHtmlLabelEs: `<span>Acepto recibir noticias e información de The Nature Conservancy por correo electrónico y entiendo que puedo cancelar mi suscripción en cualquier momento.</span>`
-}, {
-  channel: "mobile_phone",
-  dataFieldName: "supporter.phoneNumber2",
-  optInFieldNames: ["supporter.questions.848527",
-  // Mobile Text Opt In
-  "supporter.questions.848528",
-  // Mobile Call Opt In
-  "supporter.questions.1952175",
-  // Interested in Mobile Text
-  "supporter.questions.2268563" // GDCP Dummy Mobile Phone Opt-In
-  ],
-  gdcpFieldName: "engrid.gdcp-mobile_phone",
-  // Don't edit this field
-  gdcpFieldHtmlLabel: `<span>By entering my mobile phone number and submitting this form, I agree to receive phone and text updates from The Nature Conservancy for the purposes of supporting and promoting its charitable initiatives at the mobile number I entered above. <em>Message & data rates may apply and message frequency varies. Text STOP to opt out or HELP for help.</em> <br> <a href="https://www.nature.org/en-us/about-us/who-we-are/accountability/mobile-terms-and-conditions/" target="_blank">Mobile Terms & Conditions</a> | <a href="https://www.nature.org/en-us/about-us/who-we-are/accountability/privacy-policy/" target="_blank">Privacy Statement</a>.</span>`,
-  gdcpFieldHtmlLabelEs: `<span>Al ingresar mi número de teléfono móvil y enviar este formulario, acepto recibir llamadas o mensajes de texto de The Nature Conservancy con el fin de apoyar y promover sus iniciativas benéficas, al número que he proporcionado.<em>Pueden aplicarse tarifas de mensajes y datos, y la frecuencia de los mensajes puede variar. Envía STOP para cancelar o HELP para obtener ayuda.</em> <br> <a href="https://www.nature.org/en-us/about-us/who-we-are/accountability/mobile-terms-and-conditions/" target="_blank">Términos y Condiciones Móviles</a> | <a href="https://www.nature.org/en-us/about-us/who-we-are/accountability/privacy-policy/" target="_blank">Declaración de Privacidad</a>.</span>`
-}, {
-  channel: "home_phone",
-  dataFieldName: "supporter.phoneNumber",
-  optInFieldNames: ["supporter.questions.894263" // Home Phone Opt In
-  ],
-  gdcpFieldName: "engrid.gdcp-home_phone",
-  // Don't edit this field
-  gdcpFieldHtmlLabel: `<span>I give The Nature Conservancy permission to contact me by phone.</span>`,
-  gdcpFieldHtmlLabelEs: `<span>I give The Nature Conservancy permission to contact me by phone.</span>`
-}, {
-  channel: "postal_mail",
-  dataFieldName: "supporter.postcode",
-  optInFieldNames: ["supporter.questions.1984598" // GDCP Dummy Postal Mail Opt-In
-  ],
-  gdcpFieldName: "engrid.gdcp-postal_mail",
-  // Don't edit this field
-  gdcpFieldHtmlLabel: `<span>The Nature Conservancy can send me updates about its work and other information by mail.</span>`,
-  gdcpFieldHtmlLabelEs: `<span>The Nature Conservancy puede enviarme información sobre su trabajo y otras novedades por correo postal.</span>`
-}];
 ;// CONCATENATED MODULE: ./src/scripts/gdcp/gdcp-field-manager.ts
 
 
@@ -33250,11 +33317,9 @@ class Quiz {
     sessionStorage.removeItem("alreadyAnswered");
   }
   getFormType(form) {
-    const emailUnsubscribeField = form.querySelector(".en__field--unsubscribe-from-emails:not(.en__hidden) .en__field__input--checkbox");
-    const emailUnsubscribeChecked = emailUnsubscribeField?.checked || false;
+    const emailOptInChecked = isOptedInToEmail();
     const mobilePhoneField = form.querySelector("#en__field_supporter_phoneNumber2:not(:placeholder-shown)");
-    const textOptInField = form.querySelector(".en__field--home-phone-opt-in .en__field__input--checkbox");
-    const textOptInChecked = textOptInField?.checked || false;
+    const textOptInChecked = isOptedInToMobilePhone();
     let formType = {
       lightbox_name: `lightbox-${utag_data.page_name ?? ""}`,
       form_name: `lightbox-${utag_data.page_name ?? ""}`,
@@ -33264,31 +33329,31 @@ class Quiz {
       text_signup_location: ""
     };
 
-    //Unsubscribe not checked, mobile phone field exists and optin checked
-    if (!emailUnsubscribeChecked && mobilePhoneField && textOptInChecked) {
+    //Email opt-in checked, mobile phone entered and optin checked
+    if (emailOptInChecked && mobilePhoneField && textOptInChecked) {
       formType.event_name = "frm_ltbx_emt_emo_txt_txto_submit";
       formType.form_type = "email_text_signup";
       formType.text_signup_location = `lightbox-${utag_data.page_name ?? ""}`;
-      //Unsubscribe not checked, mobile phone field exists (and optin not checked)
-    } else if (!emailUnsubscribeChecked && mobilePhoneField) {
+      //Email opt-in checked, mobile phone entered (and optin not checked)
+    } else if (emailOptInChecked && mobilePhoneField) {
       formType.event_name = "frm_ltbx_emt_emo_txt_submit";
       formType.form_type = "email_text_signup";
       formType.text_signup_location = `lightbox-${utag_data.page_name ?? ""}`;
-      //Unsubscribe not checked, no mobile phone field
-    } else if (!emailUnsubscribeChecked) {
+      //Email opt-in checked, no mobile phone entered
+    } else if (emailOptInChecked) {
       formType.event_name = "frm_ltbx_emt_emo_submit";
       formType.form_type = "email_signup";
-      //Unsubscribe checked, mobile phone field exists and optin checked
+      //Email opt-in not checked, mobile phone entered and optin checked
     } else if (mobilePhoneField && textOptInChecked) {
-      formType.event_name = "rm_ltbx_emt_txt_txto_submit";
+      formType.event_name = "frm_ltbx_emt_txt_txto_submit";
       formType.form_type = "email_text_signup";
       formType.text_signup_location = `lightbox-${utag_data.page_name ?? ""}`;
-      //Unsubscribe checked, mobile phone field exists and optin not checked
+      //Email opt-in not checked, mobile phone entered and optin not checked
     } else if (mobilePhoneField) {
       formType.event_name = "frm_ltbx_emt_txt_submit";
       formType.form_type = "email_text_signup";
       formType.text_signup_location = `lightbox-${utag_data.page_name ?? ""}`;
-      //Unsubscribe checked, mobile phone field doesn't exist
+      //Email opt-in not checked, no mobile phone entered
     } else {
       formType.event_name = "frm_ltbx_emt_submit";
       formType.form_type = "email_signup";
