@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 9, 2026 @ 09:11:01 ET
+ *  Date: Wednesday, December 9, 2026 @ 11:15:24 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -34850,12 +34850,6 @@ class Regive {
   }
   activate(reason) {
     if (!document.querySelector("regive")) return;
-    // A surviving template script tag means Regive already self-initialized
-    // ungated; injecting again would double-init it.
-    if (document.querySelector("script[src*='regive']")) {
-      this.logger.log("Regive script is already on the page. It should be removed from " + "the Thank You page in EN — the theme controls activation.");
-      return;
-    }
     this.logger.log(`Activating Regive: ${reason}.`);
     const script = document.createElement("script");
     // Regive detects debug mode from its own script src.
