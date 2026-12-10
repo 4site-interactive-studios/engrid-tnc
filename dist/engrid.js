@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 2, 2026 @ 09:01:01 ET
+ *  Date: Thursday, December 10, 2026 @ 11:07:56 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -31503,7 +31503,8 @@ class GdcpManager {
       GdcpManager._qcbChainDecidedResolve = null;
     }
   }
-  constructor() {
+  constructor(pageDataPromise = null) {
+    this.pageDataPromise = pageDataPromise;
     _defineProperty(this, "logger", new logger_EngridLogger("GDCP", "#00ff00", "#000000", "🤝"));
     _defineProperty(this, "gdcpFieldManager", new GdcpFieldManager());
     _defineProperty(this, "ruleHandler", new RuleHandler(this.gdcpFieldManager));
@@ -31932,11 +31933,9 @@ class GdcpManager {
    * strictly sequentially (the next iframe is created only after the
    * previous one reaches its Thank You page), without `?chain`.
    *
-   * Asynchronous because resolving the supporter email goes through
-   * EN's async `enjs.getPageData` callback (the synchronous
-   * `getSupporterData` XHR is unreliable in modern browsers — see
-   * the comment on `resolveSupporterEmail`). The method always
-   * resolves the static `qcbChainDecided` promise on the way out so
+   * Asynchronous because resolving the supporter email requires page data
+   * when no populated email field is available. The method always resolves
+   * the static `qcbChainDecided` promise on the way out so
    * BequestLightbox can stop waiting regardless of which branch was
    * taken (skipped, errored, or completed).
    */
@@ -31965,7 +31964,7 @@ class GdcpManager {
       // that are guaranteed to time out.
       const email = await this.resolveSupporterEmail();
       if (!email) {
-        this.logger.error("Skipping QCB iframe queue: could not resolve supporter " + "email. EN's `enjs.getPageData` did not return a valid " + "`emailAddress`. Check that the /pagedata response on " + "this Thank You page contains supporter data.");
+        this.logger.error("Skipping QCB iframe queue: could not resolve supporter " + "email. EN's /pagedata response did not contain a valid " + "`emailAddress`. Check that the response on " + "this Thank You page contains supporter data.");
         return;
       }
       const queue = IframeQueue.getInstance();
@@ -32019,19 +32018,13 @@ class GdcpManager {
    *      email is right there with no XHR required. This is the
    *      hot path for the chained-page scenario.
    *
-   *   2. EN's async `enjs.getPageData` API — callback-based, reads
-   *      the supporter from EN's in-page data layer (the `/pagedata`
-   *      response). Used on pages where the email isn't echoed onto
-   *      a form field (typical TY page after a standalone donation).
-   *      Chosen over the synchronous `enjs.getSupporterData` because
-   *      that one's underlying XHR is set with `async: false`, which
-   *      modern browsers (Chrome, Firefox) routinely block or abort
-   *      silently in cross-origin / iframe contexts. When that
-   *      happens EN caches an empty result and every later call
-   *      returns the empty cache. `getPageData` is the well-behaved
-   *      callback-based alternative on the same data source — it
-   *      caches into `enjs._pageDataResponse` and replays for
-   *      subsequent callers, so it's reliable and idempotent.
+   *   2. The shared raw `/pagedata` response captured by the bootstrap
+   *      before QCB or Bequest submissions can replace EN's session data.
+   *      Regive uses the same response for its supporter prefill.
+   *
+   *   3. EN's async `enjs.getPageData` API on other pages, where no early
+   *      read was started. This retains support for chained page flows
+   *      without a usable email field.
    *
    * The validation regex is intentionally lenient — EN already
    * validated the email on submission, so we're just guarding
@@ -32051,7 +32044,7 @@ class GdcpManager {
         resolve(email);
       };
       const timeoutId = window.setTimeout(() => {
-        this.logger.error(`resolveSupporterEmail: timed out after ${maxWaitMs}ms ` + `waiting for EN's getPageData callback.`);
+        this.logger.error(`resolveSupporterEmail: timed out after ${maxWaitMs}ms ` + `waiting for EN's page data.`);
         finish(null);
       }, maxWaitMs);
 
@@ -32062,7 +32055,17 @@ class GdcpManager {
         return;
       }
 
-      // Source 2: EN's async getPageData (XHR-backed, cached).
+      // Source 2: the bootstrap's early raw read. Do not use EN's API after
+      // this settles, even on failure, as that would issue a second request.
+      if (this.pageDataPromise) {
+        this.pageDataPromise.then(data => {
+          const email = data?.emailAddress;
+          finish(typeof email === "string" && emailRegex.test(email) ? email : null);
+        }).catch(() => finish(null));
+        return;
+      }
+
+      // Source 3: EN's async getPageData on pages without an early read.
       if (!engrid_ENGrid.checkNested(window.EngagingNetworks, "require", "_defined", "enjs", "getPageData")) {
         finish(null);
         return;
@@ -34813,85 +34816,40 @@ class GenerateEmail {
 
 
 /**
- * Loading flow: the Regive script tag is deliberately absent from the
- * Thank You page in EN — it is injected here, immediately on load, but
- * the Regive UI stays visually hidden (`body[data-engrid-regive-hidden="true"]`)
- * while `GdcpManager.qcbChainDecided()` and `BequestLightbox.settled()`
- * resolve. Regive creates its iframe the moment it initializes, and EN
- * drops records when iframes in different frames submit simultaneously,
- * so its UI must not appear while QCB iframes are in flight or the
- * bequest modal is open.
- *
- * Once both settle, a hidden iframe loads a chained EN page
- * ({@link Regive.chainWarmupUrl}) before Regive is revealed: a chained
- * page load refreshes EN's supporter session server-side, and we
- * observed a chained page elsewhere in the flow restoring Regive's
- * ability to submit — this reproduces that refresh deliberately.
+ * Regive creates its iframe as soon as it initializes, so the top-level
+ * Thank You page injects it only after the QCB queue and bequest lightbox
+ * finish. Its chain="false" form receives the supporter response captured
+ * before those flows began, rather than relying on EN's mutated session.
  */
 class Regive {
-  constructor() {
+  constructor(pageDataPromise = null) {
+    this.pageDataPromise = pageDataPromise;
     _defineProperty(this, "logger", new logger_EngridLogger("Regive", "lightgray", "darkgreen", "🔁"));
     _defineProperty(this, "lightbox", null);
     _defineProperty(this, "bound", false);
     this.lightbox = document.querySelector(".tnc-regive-lightbox");
     this.moveInlineAsk();
-    this.listenForLightbox();
+    const embedded = this.isEmbedded();
+    if (!embedded && !document.querySelector("regive")) return;
+    this.listenForMessages();
+    if (this.lightbox) {
+      this.bindControls();
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") this.dismiss();
+      });
+    }
 
     // The Thank You page inside the Regive iframe (reached after a Regive
     // submission) needs the bundle immediately to report the result to its
-    // parent; the queue, bequest lightbox and warm-up are top-level concerns.
-    if (this.isEmbedded()) {
+    // parent; the queue and bequest lightbox are top-level concerns.
+    if (embedded) {
       this.activate("embedded page");
       return;
     }
-    if (!document.querySelector("regive")) return;
-    engrid_ENGrid.setBodyData("regive-hidden", "true");
-    this.activate("immediately, visually hidden");
-    this.revealWhenWarm();
-  }
-
-  /**
-   * Wait for the QCB queue and the bequest lightbox to settle, load the
-   * chain warm-up iframe, then reveal the Regive UI.
-   */
-  revealWhenWarm() {
-    GdcpManager.qcbChainDecided().then(() => BequestLightbox.settled()).then(() => this.loadWarmupIframe()).then(() => {
-      engrid_ENGrid.setBodyData("regive-hidden", "false");
-      this.logger.log("Regive revealed.");
-    });
-  }
-
-  /**
-   * Load the chain warm-up page in a hidden iframe. Resolves on `load`,
-   * but also on error or after {@link Regive.warmupTimeoutMs} — a stuck
-   * warm-up must not keep Regive hidden forever.
-   */
-  loadWarmupIframe() {
-    return new Promise(resolve => {
-      const iframe = document.createElement("iframe");
-      iframe.src = Regive.chainWarmupUrl;
-      iframe.style.display = "none";
-      let settled = false;
-      const finish = reason => {
-        if (settled) return;
-        settled = true;
-        this.logger.log(`Chain warm-up iframe ${reason}.`);
-        resolve();
-      };
-      iframe.addEventListener("load", () => finish("loaded"));
-      iframe.addEventListener("error", () => finish("failed to load"));
-      window.setTimeout(() => finish(`timed out after ${Regive.warmupTimeoutMs}ms`), Regive.warmupTimeoutMs);
-      document.body.appendChild(iframe);
-    });
+    GdcpManager.qcbChainDecided().then(() => BequestLightbox.settled()).then(() => this.activate("QCB iframe queue and bequest lightbox settled"));
   }
   activate(reason) {
     if (!document.querySelector("regive")) return;
-    // A surviving template script tag means Regive already self-initialized
-    // ungated; injecting again would double-init it.
-    if (document.querySelector("script[src*='regive']")) {
-      this.logger.log("Regive script is already on the page. It should be removed from " + "the Thank You page in EN — the theme controls activation.");
-      return;
-    }
     this.logger.log(`Activating Regive: ${reason}.`);
     const script = document.createElement("script");
     // Regive detects debug mode from its own script src.
@@ -34925,27 +34883,44 @@ class Regive {
     rule.insertAdjacentElement("beforebegin", wrapper);
     this.logger.log("Moved the Regive ask above the rule in the thank-you copy");
   }
-  listenForLightbox() {
-    if (!this.lightbox) return;
-
-    // The banner's close controls live inside a same-origin iframe built from
-    // a <template>, so scripts inside it never execute — the parent has to
-    // bind them once the child announces "loaded". The up-front bindControls
-    // call covers the race where Regive rendered before this listener.
+  listenForMessages() {
     window.addEventListener("message", event => {
       switch (this.regiveAction(event.data)) {
+        case "ready":
+          void this.sendPrefill(event);
+          break;
         case "loaded":
-          this.bindControls();
+          // The close controls live inside a same-origin iframe built from a
+          // <template>, so their scripts never execute and the parent binds them.
+          if (this.lightbox) this.bindControls();
           break;
         case "success":
-          this.dismissAfterThanks();
+          if (this.lightbox) this.dismissAfterThanks();
           break;
       }
     });
-    this.bindControls();
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") this.dismiss();
+  }
+  async sendPrefill(event) {
+    const iframe = Array.from(document.querySelectorAll(".regive-container iframe.regive-iframe")).find(frame => frame.contentWindow === event.source);
+    if (!iframe) return;
+    const targetOrigin = new URL(iframe.src).origin;
+    if (targetOrigin === "null" || event.origin !== targetOrigin) return;
+    const pageData = await this.pageDataPromise;
+    if (!pageData) {
+      this.logger.error("No supporter page data available for Regive prefill.");
+      return;
+    }
+    const value = {};
+    Regive.prefillFields.forEach(field => {
+      const fieldValue = pageData[field];
+      value[`supporter.${field}`] = typeof fieldValue === "string" ? fieldValue : "";
     });
+    event.source.postMessage({
+      sender: "regive",
+      action: "prefill",
+      value
+    }, targetOrigin);
+    this.logger.log("Sent supporter prefill to Regive.");
   }
   regiveAction(data) {
     if (typeof data !== "object" || data === null) return null;
@@ -34984,14 +34959,7 @@ class Regive {
   }
 }
 _defineProperty(Regive, "scriptUrl", "https://aaf1a18515da0e792f78-c27fdabe952dfc357fe25ebf5c8897ee.ssl.cf5.rackcdn.com/2246/regive.js");
-/**
- * Chained EN page loaded in a hidden iframe after the QCB queue and
- * bequest lightbox settle, to refresh the supporter session before
- * Regive is revealed.
- */
-_defineProperty(Regive, "chainWarmupUrl", "https://preserve.nature.org/page/201716/data/1?chain");
-/** How long to wait for the warm-up iframe before revealing anyway. */
-_defineProperty(Regive, "warmupTimeoutMs", 15000);
+_defineProperty(Regive, "prefillFields", ["firstName", "lastName", "emailAddress", "address1", "address2", "city", "region", "postcode", "country", "phoneNumber2"]);
 _defineProperty(Regive, "thanksDuration", 6000);
 ;// CONCATENATED MODULE: ./src/scripts/continue-your-gift.ts
 
@@ -36010,6 +35978,24 @@ const options = {
     if (App.getBodyData("subtheme") === "multistep" || App.getBodyData("subtheme") === "one-step-lightbox") {
       new DonationLightboxForm(DonationAmount, DonationFrequency, App);
     }
+    // Capture the original supporter response before QCB or Bequest submissions
+    // can replace EN's session with email-only data. GDCP and Regive share this
+    // promise so the page makes only one request.
+    const pageDataPromise = engrid_ENGrid.isThankYouPage() && window.self === window.top ? fetch(`${window.location.pathname}/pagedata`).then(response => {
+      if (!response.ok) {
+        throw new Error(`Page data request failed: ${response.status}`);
+      }
+      return response.json();
+    }).then(data => {
+      if (typeof data !== "object" || data === null || Array.isArray(data)) {
+        return null;
+      }
+      return data;
+    }).catch(error => {
+      console.error("Could not read EN page data.", error);
+      return null;
+    }) : null;
+
     // Iframe Queue — opt-in ENgrid component. Constructed explicitly
     // here so the singleton (and its embedded-mode `message` listener,
     // active on the QCB iframe pages which load this same TNC bundle)
@@ -36023,7 +36009,7 @@ const options = {
     new BequestLightbox();
     new Tooltip();
     new IHMO();
-    new GdcpManager();
+    new GdcpManager(pageDataPromise);
     new Quiz();
     new GroupQuiz();
     trackUrlParams();
@@ -36037,7 +36023,7 @@ const options = {
     new MultistepForm();
     new SandboxWarning();
     new GenerateEmail();
-    new Regive();
+    new Regive(pageDataPromise);
     new ContinueYourGift();
     new EventQaChecklist();
 

@@ -18,9 +18,35 @@ Every theme needs two pieces:
    markup. It renders nothing to donors; Regive reads it when it builds the
    banner.
 2. **A `<regive>` tag on the Thank You page**, wrapped in a `<div>`. The wrapper
-   is required — see each theme below for which one.
+   is required — see each theme below for which one. The tag must have
+   `chain="false"`.
 
 Both go in code blocks. The Page 1 template can sit anywhere on the page.
+
+The Page 1 code block also loads the Regive script, which saves the payment
+details from the first gift and runs the form inside the banner. Don't add the
+Regive script to the Thank You page. The theme adds it there when it is time to
+show the banner.
+
+### How the Thank You page loads Regive
+
+Other forms on the Thank You page, such as the QCB consent forms and the
+Bequest lightbox, overwrite the supporter details EN keeps for the session.
+Regive used to rely on those session details, so the theme now handles them
+itself:
+
+1. As the Thank You page loads, the theme reads the supporter's details from EN
+   before any other form can replace them.
+2. It waits for the QCB forms to finish and for the Bequest lightbox to close
+   (or not open).
+3. Only then does it add the Regive script, so the banner never loads while
+   another form is submitting.
+4. When the banner's form is ready, the theme sends it the supporter's name,
+   email, address and phone.
+
+`chain="false"` tells Regive to wait for step 4 instead of loading EN's session.
+Without it, Regive falls back to the session, which may hold only an email
+address by then, and the banner won't appear.
 
 ### Use the saved library components
 
@@ -63,6 +89,7 @@ Regive falls back to its default look.
 | `button-label` | Button text. `{{amount}}` inserts the ask |
 | `bg-color` | Background behind the banner while it loads |
 | `thank-you-message` | Shown after the donor accepts |
+| `chain` | Always `false` on TNC pages, so Regive takes the supporter details from the theme |
 
 ---
 
@@ -137,6 +164,7 @@ above the rule before "Explore Nature.org".
     button-label="Give {{amount}} Annually"
     bg-color="#e6f1ec"
     thank-you-message="Thank you for becoming a member!"
+    chain="false"
   ></regive>
 </div>
 ```
@@ -212,6 +240,7 @@ Same wrapper as design 1.
     button-label="Give {{amount}} Annually"
     bg-color="#e6f1ec"
     thank-you-message="Thank you for becoming a member!"
+    chain="false"
   ></regive>
 </div>
 ```
@@ -307,6 +336,7 @@ Wrap the tag in `tnc-regive-lightbox`. This one is **not** interchangeable with
     button-label="Give {{amount}} Annually"
     bg-color="#eae8f5"
     thank-you-message="Thank you for becoming a member!"
+    chain="false"
   ></regive>
 </div>
 ```
@@ -336,7 +366,16 @@ tag, or load the Thank You page with test parameters:
 /page/<id>/donate/2?regive-test=true&regive-test-method=card
 ```
 
-Two things to know when testing:
+Things to know when testing:
+
+**The banner waits for the other forms on the page.** If the Bequest lightbox
+opens, the banner loads only after the donor closes it. If the gift left QCB
+consent forms to submit, the banner loads after they finish, which usually takes
+a few seconds but can take longer if one is slow.
+
+**Use `?debug=true` to see Regive's own logs.** `?debug=log` shows the theme's
+logs but not Regive's, including the reason Regive gives when it decides not
+to show the banner.
 
 **Designs 1 and 2 hide themselves for donors who already gave annually.** If the
 ask doesn't appear, check whether the page thinks the gift was annual. The
