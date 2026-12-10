@@ -41,6 +41,7 @@ import { GenerateEmail } from "./scripts/generate-email";
 import { Regive } from "./scripts/regive";
 import { ContinueYourGift } from "./scripts/continue-your-gift";
 import { E164Phone } from "./scripts/e164-phone";
+import { EventQaChecklist } from "./scripts/event-qa-checklist";
 
 declare global {
   interface Window {
@@ -180,6 +181,7 @@ const options: Options = {
     new Regive();
     new ContinueYourGift();
     new E164Phone();
+    new EventQaChecklist();
 
     // Restore donation amount from session storage if submission failed
     const donationValue = sessionStorage.getItem("donationValue");

@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 2, 2026 @ 10:43:16 ET
+ *  Date: Thursday, December 10, 2026 @ 09:34:02 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -13086,6 +13086,9 @@ body[data-engrid-debug]:before{
   font-weight:700;
   margin:2rem 0 1rem;
 }
+[data-engrid-theme=tnc]#en__pagebuilder .engrid__event-details-summary,[data-engrid-theme=tnc]#en__pagebuilder .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-debug] .engrid__event-details-summary,[data-engrid-theme=tnc][data-engrid-debug] .engrid__ticketBlockHeaders{
+  background-color:initial !important;
+}
 [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col],[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col],[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col],[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col],[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]{
   --radio_font-size:16px;
   --radio_line-height:1.5rem;
@@ -13106,6 +13109,9 @@ body[data-engrid-debug]:before{
 }
 [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-top h2,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-top h2,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-top h2,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-top h2,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-top h2{
   font-family:var(--serif-fonts);
+}
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-banner:not(:has(img))+.body-bannerOverlay+.body-top,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-banner:not(:has(img))+.body-bannerOverlay+.body-top,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-banner:not(:has(img))+.body-bannerOverlay+.body-top,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-banner:not(:has(img))+.body-bannerOverlay+.body-top,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .body-banner:not(:has(img))+.body-bannerOverlay+.body-top{
+  border-top:none;
 }
 [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-bottom,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-main,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-bottom,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-main,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-bottom,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-main,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-bottom,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-main,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-bottom,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col][data-engrid-page-type=event] .body-main{
   max-width:900px;
@@ -13131,6 +13137,47 @@ body[data-engrid-debug]:before{
   margin-bottom:.9375rem;
   padding-bottom:0;
 }
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-description,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-end-date,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-location,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-name,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-start-date,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-time,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-description,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-end-date,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-location,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-name,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-start-date,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-time,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-description,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-end-date,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-location,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-name,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-start-date,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-time,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-description,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-end-date,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-location,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-name,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-start-date,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-time,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-description,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-end-date,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-location,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-name,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-start-date,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .event-detail-time{
+  display:none;
+}
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img),[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img),[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img),[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img),[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img){
+  aspect-ratio:9/2;
+  grid-template:100%/100%;
+  min-height:300px;
+  overflow:hidden;
+  position:relative;
+}
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img):after,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img):after,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img):after,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img):after,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img):after{
+  background-color:#00000040;
+}
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) .en__component--imageblock,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) figure.media-with-attribution,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) .en__component--imageblock,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) figure.media-with-attribution,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) .en__component--imageblock,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) figure.media-with-attribution,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) .en__component--imageblock,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) figure.media-with-attribution,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) .en__component--imageblock,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) figure.media-with-attribution{
+  display:block;
+  grid-area:1/1;
+  height:100%;
+  margin:0;
+  max-width:none;
+  min-height:0;
+  width:100%;
+}
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img{
+  display:block;
+  height:100% !important;
+  min-height:0;
+  object-fit:cover;
+  object-position:center;
+  width:100% !important;
+}
+@media screen and (max-width:767.99px){
+  [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-left,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-left,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-left,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-left,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-left{
+    object-position:left;
+  }
+  [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-right,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-right,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-right,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-right,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:has(img) img.mobile-image-right{
+    object-position:right;
+  }
+}
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:not(:has(img)),[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:not(:has(img)),[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:not(:has(img)),[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:not(:has(img)),[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:not(#en__pagebuilder) .body-banner:not(:has(img)){
+  display:none;
+}
 [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay{
   --p_font-family:var(--sans-serif-fonts);
   --p_font-size:20px;
@@ -13139,7 +13186,7 @@ body[data-engrid-debug]:before{
   background-color:#fff;
   border-bottom:.3125rem solid #007931;
   box-shadow:0 2px 30px 0 #0003;
-  margin:-10rem auto 2.833rem;
+  margin:2.5rem auto 2.833rem;
   padding:1.875rem 2.5rem .75rem;
   position:relative;
   width:100%;
@@ -13154,6 +13201,9 @@ body[data-engrid-debug]:before{
   [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__overlay{
     max-width:850px;
   }
+}
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:has(.body-banner img) .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:has(.body-banner img) .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:has(.body-banner img) .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:has(.body-banner img) .engrid__eventdetails__overlay,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col]:has(.body-banner img) .engrid__eventdetails__overlay{
+  margin-top:-10rem;
 }
 [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__title,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__title,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__title,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__title,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__eventdetails__title{
   font-family:var(--serif-fonts);
@@ -13226,12 +13276,12 @@ body[data-engrid-debug]:before{
   line-height:1;
   vertical-align:middle;
 }
-[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p{
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__event-details-summary p,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-details-summary p{
   --p_font-size:1.375rem;
   --p_line-height:1.8181;
   font-family:var(--serif-fonts);
 }
-[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders{
+[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers{
   border-bottom:1px solid #cdcdcd;
   display:grid;
   font-size:18px;
@@ -13287,7 +13337,7 @@ body[data-engrid-debug]:before{
   }
 }
 @media (max-width:767.98px){
-  [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders{
+  [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .engrid__ticketBlockHeaders,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .event-ticket-block-headers{
     display:none;
   }
   [data-engrid-theme=tnc][data-engrid-event-page=checkout][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .en__ticket,[data-engrid-theme=tnc][data-engrid-event-page=details][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .en__ticket,[data-engrid-theme=tnc][data-engrid-event-page=thank-you][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .en__ticket,[data-engrid-theme=tnc][data-engrid-event-page=unknown][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .en__ticket,[data-engrid-theme=tnc][data-engrid-event-page=waitlist][data-engrid-subtheme=hero-banner][data-engrid-layout=centercenter1col] .en__ticket{
@@ -13634,7 +13684,9 @@ body[data-engrid-debug]:before{
   --button_background-color:var(--submit__button_background-color);
   --button_border-color:var(--submit__button_border-color);
   --button_color:var(--submit__button_color);
-  --button_background-color_hover:var(--submit__button_background-color_hover);
+  --button_background-color_hover:var(
+    --submit__button_background-color_hover
+  );
   --button_border-color_hover:var(--submit__button_border-color_hover);
   --button_color_hover:var(--submit__button_color_hover);
 }
@@ -15312,6 +15364,183 @@ body[data-engrid-debug]:before{
   [data-engrid-theme=tnc] .e164-phone__arrow{
     transition:none;
   }
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-masked.en__component,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets:has(.en__orderSummary){
+  --author_color:#fff;
+  --author_background-color:#d97a00;
+  --author_background-color-faded:#d97a0033;
+  margin-bottom:1rem;
+  margin-top:1rem;
+  padding-bottom:1rem;
+  padding-top:1rem;
+  position:relative;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-masked.en__component>:not(.en__component__actions,.messageOverlay),[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets:has(.en__orderSummary)>:not(.en__component__actions,.messageOverlay){
+  max-height:var(--author_max-height, none);
+  overflow:hidden;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-masked.en__component:after,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-masked.en__component:before,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets:has(.en__orderSummary):after,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets:has(.en__orderSummary):before{
+  cursor:not-allowed;
+  position:absolute;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-masked.en__component:after,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets:has(.en__orderSummary):after{
+  background:repeating-linear-gradient(-45deg, #0000 0 10px, #d97a0014 10px 20px), #ffffffbf;
+  content:"";
+  inset:0;
+  outline:2px dashed var(--author_background-color);
+  z-index:1;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-masked.en__component:before,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets:has(.en__orderSummary):before{
+  background-color:var(--author_background-color);
+  border-radius:4px;
+  color:var(--author_color);
+  content:var(--author_label, "Masked Block");
+  font-size:1rem;
+  font-weight:700;
+  left:50%;
+  max-width:calc(100% - 2rem);
+  padding:.5rem 1rem;
+  text-align:center;
+  top:50%;
+  transform:translate(-50%, -50%);
+  z-index:2;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-hidden.en__component{
+  --author_color:#fff;
+  --author_background-color:#6b6b6b;
+  --author_background-color-faded:#6b6b6b33;
+  align-items:center;
+  background-color:var(--author_background-color-faded);
+  display:flex;
+  justify-content:center;
+  max-height:var(--author_max-height, none);
+  min-height:4rem;
+  outline:1px dashed #6b6b6b80;
+  overflow:hidden;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-hidden.en__component>:not(.en__component__actions,.messageOverlay){
+  display:none !important;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-hidden.en__component:before{
+  color:var(--author_background-color);
+  content:var(--author_label, "Hidden Block");
+  font-size:.875rem;
+  font-weight:700;
+  padding:0 .75rem;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-danger.en__component{
+  --author_color:#fff;
+  --author_background-color:#f12222;
+  --author_background-color-faded:#f1222233;
+  align-items:center;
+  background-color:var(--author_background-color-faded) !important;
+  display:flex;
+  justify-content:center;
+  max-height:var(--author_max-height, none);
+  min-height:4rem;
+  outline:1px dashed #f1222280;
+  overflow:hidden;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-danger.en__component>:not(.en__component__actions,.messageOverlay){
+  display:none !important;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-danger.en__component:before{
+  color:var(--author_background-color);
+  content:var(--author_label, "Do Not Edit");
+  font-size:.875rem;
+  font-weight:700;
+  padding:0 .75rem;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-label.en__component,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .body-banner.en__component .en__component--imageblock,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventregistrants,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets{
+  --author_color:#fff;
+  --author_background-color:#007931;
+  --author_background-color-faded:#00793133;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-label.en__component>:not(.en__component__actions,.messageOverlay),[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .body-banner.en__component .en__component--imageblock>:not(.en__component__actions,.messageOverlay),[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventregistrants>:not(.en__component__actions,.messageOverlay),[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets>:not(.en__component__actions,.messageOverlay){
+  max-height:var(--author_max-height, none);
+  overflow:hidden;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-label.en__component:before,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .body-banner.en__component .en__component--imageblock:before,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventregistrants:before,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets:before{
+  background-color:var(--author_background-color);
+  color:var(--author_color);
+  content:var(--author_label, "Set --author_label for this element");
+  display:block;
+  font-size:.875rem;
+  font-weight:700;
+  padding:.25rem .75rem;
+  text-align:left;
+  width:100%;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .body-top{
+  margin-left:auto;
+  margin-right:auto;
+  max-width:630px;
+  width:100%;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .author-removed.en__component,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .body-bottom,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .content-footer,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .content-header,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .content-preFooter,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--codeblock,[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventregistrants .en__registrants__ticket:not(:first-child){
+  display:none;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventregistrants{
+  --author_label:"Event Attendees. Use block settings to customize the fields to fill for each attendee.";
+  --author_max-height:none;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets{
+  --author_label:"Event Tickets. Use block or page settings to customize.";
+  --author_max-height:none;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .en__component--eventtickets:has(.en__orderSummary){
+  --author_label:"Order Summary";
+  --author_max-height:none;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .body-banner.en__component .en__component--imageblock{
+  --author_label:"Hero Image (Optional) - Recommended Size 2700x600px. See documentation for more details.";
+  --author_max-height:none;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-name-label{
+  --author_label:"Event Name";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-description-label{
+  --author_label:"Event Description";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-start-date-label{
+  --author_label:"Event Start Date";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-end-date-label{
+  --author_label:"Event End Date";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-time-label{
+  --author_label:"Event Time";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-location-label{
+  --author_label:"Event Location";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-source-code-label{
+  --author_label:"Event Source Codes";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-overview-label{
+  --author_label:"Event Overview - Write about your event here.";
+  --author_max-height:4rem;
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-summary-label{
+  --author_label:"Event Summary Table - Do not edit.";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-extras-label{
+  --author_label:"Additional Donation. Do not edit. Delete if you do not want additional donations.";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-ticket-summary-label{
+  --author_label:"Payment Summary - Do not edit.";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-ticket-order-header-label{
+  --author_label:"Ticket Order Table Header - Do not edit.";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-event-checkout-buttons{
+  --author_label:"Checkout & Reset buttons. Take care when editing.";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-back-button-label{
+  --author_label:"Back button.";
+}
+[data-engrid-theme=tnc]#en__pagebuilder .en__component--advrow.event-authoring .pb-payment-information-label{
+  --author_label:"Payment Information - Do not edit.";
 }
 
 [data-engrid-theme=tnc][data-engrid-multistep]{
