@@ -17,7 +17,7 @@ export class Regive {
   );
 
   private static readonly scriptUrl =
-    "https://aaf1a18515da0e792f78-c27fdabe952dfc357fe25ebf5c8897ee.ssl.cf5.rackcdn.com/2246/regive-dev.js";
+    "https://aaf1a18515da0e792f78-c27fdabe952dfc357fe25ebf5c8897ee.ssl.cf5.rackcdn.com/2246/regive.js";
 
   private static readonly prefillFields = [
     "firstName",

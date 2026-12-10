@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 9, 2026 @ 11:15:24 ET
+ *  Date: Thursday, December 10, 2026 @ 11:07:56 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -34958,7 +34958,7 @@ class Regive {
     if (this.lightbox) this.lightbox.style.display = "none";
   }
 }
-_defineProperty(Regive, "scriptUrl", "https://aaf1a18515da0e792f78-c27fdabe952dfc357fe25ebf5c8897ee.ssl.cf5.rackcdn.com/2246/regive-dev.js");
+_defineProperty(Regive, "scriptUrl", "https://aaf1a18515da0e792f78-c27fdabe952dfc357fe25ebf5c8897ee.ssl.cf5.rackcdn.com/2246/regive.js");
 _defineProperty(Regive, "prefillFields", ["firstName", "lastName", "emailAddress", "address1", "address2", "city", "region", "postcode", "country", "phoneNumber2"]);
 _defineProperty(Regive, "thanksDuration", 6000);
 ;// CONCATENATED MODULE: ./src/scripts/continue-your-gift.ts
