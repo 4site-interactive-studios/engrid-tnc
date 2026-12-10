@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 2, 2026 @ 09:01:01 ET
+ *  Date: Thursday, December 10, 2026 @ 09:34:02 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -35184,6 +35184,443 @@ class ContinueYourGift {
     }
   }
 }
+;// CONCATENATED MODULE: ./src/scripts/e164-phone-countries.ts
+// Names and dial codes come from the ENgrid TidyContact module;
+// trunk prefixes from libphonenumber metadata.
+// [name, code, dialCode, trunkPrefix]
+const COUNTRY_ROWS = [["Afghanistan", "af", "93", "0"], ["Albania", "al", "355", "0"], ["Algeria", "dz", "213", "0"], ["American Samoa", "as", "1", "1"], ["Andorra", "ad", "376", ""], ["Angola", "ao", "244", ""], ["Anguilla", "ai", "1", "1"], ["Antigua and Barbuda", "ag", "1", "1"], ["Argentina", "ar", "54", "0"], ["Armenia", "am", "374", "0"], ["Aruba", "aw", "297", ""], ["Australia", "au", "61", "0"], ["Austria", "at", "43", "0"], ["Azerbaijan", "az", "994", "0"], ["Bahamas", "bs", "1", "1"], ["Bahrain", "bh", "973", ""], ["Bangladesh", "bd", "880", "0"], ["Barbados", "bb", "1", "1"], ["Belarus", "by", "375", "8"], ["Belgium", "be", "32", "0"], ["Belize", "bz", "501", ""], ["Benin", "bj", "229", ""], ["Bermuda", "bm", "1", "1"], ["Bhutan", "bt", "975", ""], ["Bolivia", "bo", "591", "0"], ["Bosnia and Herzegovina", "ba", "387", "0"], ["Botswana", "bw", "267", ""], ["Brazil", "br", "55", "0"], ["British Indian Ocean Territory", "io", "246", ""], ["British Virgin Islands", "vg", "1", "1"], ["Brunei", "bn", "673", ""], ["Bulgaria", "bg", "359", "0"], ["Burkina Faso", "bf", "226", ""], ["Burundi", "bi", "257", ""], ["Cambodia", "kh", "855", "0"], ["Cameroon", "cm", "237", ""], ["Canada", "ca", "1", "1"], ["Cape Verde", "cv", "238", ""], ["Caribbean Netherlands", "bq", "599", ""], ["Cayman Islands", "ky", "1", "1"], ["Central African Republic", "cf", "236", ""], ["Chad", "td", "235", ""], ["Chile", "cl", "56", ""], ["China", "cn", "86", "0"], ["Christmas Island", "cx", "61", "0"], ["Cocos Islands", "cc", "61", "0"], ["Colombia", "co", "57", "0"], ["Comoros", "km", "269", ""], ["Congo", "cd", "243", "0"], ["Congo", "cg", "242", ""], ["Cook Islands", "ck", "682", ""], ["Costa Rica", "cr", "506", ""], ["Côte d’Ivoire", "ci", "225", ""], ["Croatia", "hr", "385", "0"], ["Cuba", "cu", "53", "0"], ["Curaçao", "cw", "599", ""], ["Cyprus", "cy", "357", ""], ["Czech Republic", "cz", "420", ""], ["Denmark", "dk", "45", ""], ["Djibouti", "dj", "253", ""], ["Dominica", "dm", "1", "1"], ["Dominican Republic", "do", "1", "1"], ["Ecuador", "ec", "593", "0"], ["Egypt", "eg", "20", "0"], ["El Salvador", "sv", "503", ""], ["Equatorial Guinea", "gq", "240", ""], ["Eritrea", "er", "291", "0"], ["Estonia", "ee", "372", ""], ["Eswatini", "sz", "268", ""], ["Ethiopia", "et", "251", "0"], ["Falkland Islands", "fk", "500", ""], ["Faroe Islands", "fo", "298", ""], ["Fiji", "fj", "679", ""], ["Finland", "fi", "358", "0"], ["France", "fr", "33", "0"], ["French Guiana", "gf", "594", "0"], ["French Polynesia", "pf", "689", ""], ["Gabon", "ga", "241", ""], ["Gambia", "gm", "220", ""], ["Georgia", "ge", "995", "0"], ["Germany", "de", "49", "0"], ["Ghana", "gh", "233", "0"], ["Gibraltar", "gi", "350", ""], ["Greece", "gr", "30", ""], ["Greenland", "gl", "299", ""], ["Grenada", "gd", "1", "1"], ["Guadeloupe", "gp", "590", "0"], ["Guam", "gu", "1", "1"], ["Guatemala", "gt", "502", ""], ["Guernsey", "gg", "44", "0"], ["Guinea", "gn", "224", ""], ["Guinea-Bissau", "gw", "245", ""], ["Guyana", "gy", "592", ""], ["Haiti", "ht", "509", ""], ["Honduras", "hn", "504", ""], ["Hong Kong", "hk", "852", ""], ["Hungary", "hu", "36", "06"], ["Iceland", "is", "354", ""], ["India", "in", "91", "0"], ["Indonesia", "id", "62", "0"], ["Iran", "ir", "98", "0"], ["Iraq", "iq", "964", "0"], ["Ireland", "ie", "353", "0"], ["Isle of Man", "im", "44", "0"], ["Israel", "il", "972", "0"], ["Italy", "it", "39", ""], ["Jamaica", "jm", "1", "1"], ["Japan", "jp", "81", "0"], ["Jersey", "je", "44", "0"], ["Jordan", "jo", "962", "0"], ["Kazakhstan", "kz", "7", "8"], ["Kenya", "ke", "254", "0"], ["Kiribati", "ki", "686", "0"], ["Kosovo", "xk", "383", "0"], ["Kuwait", "kw", "965", ""], ["Kyrgyzstan", "kg", "996", "0"], ["Laos", "la", "856", "0"], ["Latvia", "lv", "371", ""], ["Lebanon", "lb", "961", "0"], ["Lesotho", "ls", "266", ""], ["Liberia", "lr", "231", "0"], ["Libya", "ly", "218", "0"], ["Liechtenstein", "li", "423", "0"], ["Lithuania", "lt", "370", "0"], ["Luxembourg", "lu", "352", ""], ["Macau", "mo", "853", ""], ["North Macedonia", "mk", "389", "0"], ["Madagascar", "mg", "261", "0"], ["Malawi", "mw", "265", "0"], ["Malaysia", "my", "60", "0"], ["Maldives", "mv", "960", ""], ["Mali", "ml", "223", ""], ["Malta", "mt", "356", ""], ["Marshall Islands", "mh", "692", "1"], ["Martinique", "mq", "596", "0"], ["Mauritania", "mr", "222", ""], ["Mauritius", "mu", "230", ""], ["Mayotte", "yt", "262", "0"], ["Mexico", "mx", "52", ""], ["Micronesia", "fm", "691", ""], ["Moldova", "md", "373", "0"], ["Monaco", "mc", "377", "0"], ["Mongolia", "mn", "976", "0"], ["Montenegro", "me", "382", "0"], ["Montserrat", "ms", "1", "1"], ["Morocco", "ma", "212", "0"], ["Mozambique", "mz", "258", ""], ["Myanmar", "mm", "95", "0"], ["Namibia", "na", "264", "0"], ["Nauru", "nr", "674", ""], ["Nepal", "np", "977", "0"], ["Netherlands", "nl", "31", "0"], ["New Caledonia", "nc", "687", ""], ["New Zealand", "nz", "64", "0"], ["Nicaragua", "ni", "505", ""], ["Niger", "ne", "227", ""], ["Nigeria", "ng", "234", "0"], ["Niue", "nu", "683", ""], ["Norfolk Island", "nf", "672", ""], ["North Korea", "kp", "850", "0"], ["Northern Mariana Islands", "mp", "1", "1"], ["Norway", "no", "47", ""], ["Oman", "om", "968", ""], ["Pakistan", "pk", "92", "0"], ["Palau", "pw", "680", ""], ["Palestine", "ps", "970", "0"], ["Panama", "pa", "507", ""], ["Papua New Guinea", "pg", "675", ""], ["Paraguay", "py", "595", "0"], ["Peru", "pe", "51", "0"], ["Philippines", "ph", "63", "0"], ["Poland", "pl", "48", ""], ["Portugal", "pt", "351", ""], ["Puerto Rico", "pr", "1", "1"], ["Qatar", "qa", "974", ""], ["Réunion", "re", "262", "0"], ["Romania", "ro", "40", "0"], ["Russia", "ru", "7", "8"], ["Rwanda", "rw", "250", "0"], ["Saint Barthélemy", "bl", "590", "0"], ["Saint Helena", "sh", "290", ""], ["Saint Kitts and Nevis", "kn", "1", "1"], ["Saint Lucia", "lc", "1", "1"], ["Saint Martin", "mf", "590", "0"], ["Saint Pierre and Miquelon", "pm", "508", "0"], ["Saint Vincent and the Grenadines", "vc", "1", "1"], ["Samoa", "ws", "685", ""], ["San Marino", "sm", "378", ""], ["São Tomé and Príncipe", "st", "239", ""], ["Saudi Arabia", "sa", "966", "0"], ["Senegal", "sn", "221", ""], ["Serbia", "rs", "381", "0"], ["Seychelles", "sc", "248", ""], ["Sierra Leone", "sl", "232", "0"], ["Singapore", "sg", "65", ""], ["Sint Maarten", "sx", "1", "1"], ["Slovakia", "sk", "421", "0"], ["Slovenia", "si", "386", "0"], ["Solomon Islands", "sb", "677", ""], ["Somalia", "so", "252", "0"], ["South Africa", "za", "27", "0"], ["South Korea", "kr", "82", "0"], ["South Sudan", "ss", "211", "0"], ["Spain", "es", "34", ""], ["Sri Lanka", "lk", "94", "0"], ["Sudan", "sd", "249", "0"], ["Suriname", "sr", "597", ""], ["Svalbard and Jan Mayen", "sj", "47", ""], ["Sweden", "se", "46", "0"], ["Switzerland", "ch", "41", "0"], ["Syria", "sy", "963", "0"], ["Taiwan", "tw", "886", "0"], ["Tajikistan", "tj", "992", ""], ["Tanzania", "tz", "255", "0"], ["Thailand", "th", "66", "0"], ["Timor-Leste", "tl", "670", ""], ["Togo", "tg", "228", ""], ["Tokelau", "tk", "690", ""], ["Tonga", "to", "676", ""], ["Trinidad and Tobago", "tt", "1", "1"], ["Tunisia", "tn", "216", ""], ["Turkey", "tr", "90", "0"], ["Turkmenistan", "tm", "993", "8"], ["Turks and Caicos Islands", "tc", "1", "1"], ["Tuvalu", "tv", "688", ""], ["U.S. Virgin Islands", "vi", "1", "1"], ["Uganda", "ug", "256", "0"], ["Ukraine", "ua", "380", "0"], ["United Arab Emirates", "ae", "971", "0"], ["United Kingdom", "gb", "44", "0"], ["United States", "us", "1", "1"], ["Uruguay", "uy", "598", "0"], ["Uzbekistan", "uz", "998", ""], ["Vanuatu", "vu", "678", ""], ["Vatican City", "va", "39", ""], ["Venezuela", "ve", "58", "0"], ["Vietnam", "vn", "84", "0"], ["Wallis and Futuna", "wf", "681", ""], ["Western Sahara", "eh", "212", "0"], ["Yemen", "ye", "967", "0"], ["Zambia", "zm", "260", "0"], ["Zimbabwe", "zw", "263", "0"], ["Åland Islands", "ax", "358", "0"]];
+const PHONE_COUNTRIES = COUNTRY_ROWS.map(([name, code, dialCode, trunkPrefix]) => ({
+  name,
+  code,
+  dialCode,
+  trunkPrefix
+}));
+
+// The flags in e164-phone-flags.svg, top to bottom. The sprite is uploaded to
+// EN, not built here, so a country added above shows its code until the
+// sprite is rebuilt with it and the code is added here in the same place.
+const FLAG_SPRITE_CODES = `
+  ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bl
+  bm bn bo bq br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv
+  cw cx cy cz de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb
+  gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im
+  in io iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li
+  lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu
+  mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl
+  pm pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sj sk sl sm sn
+  so sr ss st sv sx sy sz tc td tg th tj tk tl tm tn to tr tt tv tw tz ua ug
+  us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw
+`.trim().split(/\s+/);
+;// CONCATENATED MODULE: ./src/scripts/e164-phone.ts
+
+
+
+const PREFERRED_COUNTRY_CODES = ["us", "ca", "gb"];
+
+// A + number with a shared calling code shows this country, unless the
+// selected country already uses that code.
+const PRIMARY_COUNTRY_BY_DIAL_CODE = {
+  "1": "us",
+  "7": "ru",
+  "39": "it",
+  "44": "gb",
+  "47": "no",
+  "61": "au",
+  "212": "ma",
+  "262": "re",
+  "358": "fi",
+  "590": "gp",
+  "599": "cw"
+};
+
+// The digits from the calling code on, or null for a national number. The +
+// can follow a bracket, as in "(+44) 7400 123456".
+function getInternationalDigits(number) {
+  const digits = number.replace(/\D/g, "");
+  if (/^\D*\+/.test(number)) return digits;
+  if (number.startsWith("00")) return digits.slice(2);
+  return null;
+}
+
+// Reformats only; the number is not validated.
+function toE164(value, country) {
+  const number = value.replace(/\s*(?:ext|x)\.?\s*\d+\s*$/i, "")
+  // UK-style "+44 (0)20 ..." shows the trunk prefix in brackets.
+  .replace(/\(0\)/, "").trim();
+  const digits = number.replace(/\D/g, "");
+  if (!digits) return "";
+  const internationalDigits = getInternationalDigits(number);
+  if (internationalDigits !== null) return `+${internationalDigits}`;
+  const {
+    trunkPrefix,
+    dialCode
+  } = country;
+  const nationalNumber = trunkPrefix && digits.startsWith(trunkPrefix) ? digits.slice(trunkPrefix.length) : digits;
+  return `+${dialCode}${nationalNumber}`;
+}
+function preferredRank(country) {
+  const index = PREFERRED_COUNTRY_CODES.indexOf(country.code);
+  return index === -1 ? PREFERRED_COUNTRY_CODES.length : index;
+}
+class E164Phone {
+  constructor() {
+    _defineProperty(this, "fieldName", "supporter.phoneNumber2");
+    _defineProperty(this, "storageKey", "engrid_e164_phone_submission");
+    _defineProperty(this, "form", en_form_EnForm.getInstance());
+    _defineProperty(this, "logger", new logger_EngridLogger("E164Phone", "#FFFFFF", "#4d9068", "☎"));
+    _defineProperty(this, "pageId", String(engrid_ENGrid.getPageID() || ""));
+    _defineProperty(this, "countries", [...PHONE_COUNTRIES].sort((a, b) => preferredRank(a) - preferredRank(b) || a.name.localeCompare(b.name)));
+    _defineProperty(this, "selector", document.createElement("div"));
+    _defineProperty(this, "button", document.createElement("button"));
+    _defineProperty(this, "selectedFlag", document.createElement("span"));
+    _defineProperty(this, "list", document.createElement("ul"));
+    _defineProperty(this, "input", null);
+    // The list starts with the preferred countries, United States first.
+    _defineProperty(this, "selectedCountry", this.countries[0]);
+    _defineProperty(this, "highlightedCountry", null);
+    // Set once the supporter picks a country or the field holds a + number, so
+    // the IP lookup doesn't replace it.
+    _defineProperty(this, "countryFromSupporter", false);
+    // While the field holds the E.164 value, what the supporter typed.
+    _defineProperty(this, "submittedValue", null);
+    _defineProperty(this, "convertedValue", null);
+    _defineProperty(this, "restoreSubmittedValue", () => {
+      if (!this.input || this.submittedValue === null) return;
+      if (this.input.value === this.convertedValue) {
+        this.input.value = this.submittedValue;
+        this.logger.log("Restored phone display value after submission error");
+      }
+      this.forgetSubmission();
+    });
+    const input = engrid_ENGrid.getField(this.fieldName);
+    const fieldElement = input?.closest(".en__field__element");
+    if (!(input instanceof HTMLInputElement) || !(fieldElement instanceof HTMLElement) || document.querySelector(".en__component--formblock.engrid-phone-no-country-select")) {
+      this.logger.log("Phone enhancement is disabled or the phone field is missing");
+      return;
+    }
+    this.input = input;
+    this.renderCountrySelector(fieldElement, input);
+    this.addEventListeners(input);
+    this.setSelectedCountry(this.selectedCountry);
+    this.checkFlagSprite();
+    if (this.restoreFailedSubmission()) return;
+    this.updateCountryFromNumber();
+    void this.setCountryFromIp();
+  }
+
+  // --- Selector ---------------------------------------------------------------
+
+  renderCountrySelector(fieldElement, input) {
+    fieldElement.classList.add("e164-phone--enhanced");
+    input.closest(".en__component--formblock")?.classList.add("e164-phone--enhanced-form");
+
+    // The selector sits over the input, so it needs the input's margins.
+    const inputStyle = window.getComputedStyle(input);
+    fieldElement.style.setProperty("--e164-phone-margin-top", inputStyle.marginTop);
+    fieldElement.style.setProperty("--e164-phone-margin-bottom", inputStyle.marginBottom);
+    this.selector.className = "e164-phone";
+    this.button.type = "button";
+    this.button.className = "e164-phone__selected";
+    // Select-only combobox pattern; aria-activedescendant isn't supported on a
+    // plain button.
+    this.button.setAttribute("role", "combobox");
+    this.button.setAttribute("aria-haspopup", "listbox");
+    this.button.setAttribute("aria-expanded", "false");
+    this.button.setAttribute("aria-controls", "e164-phone-country-list");
+    this.selectedFlag.className = "e164-phone__selected-flag";
+    const arrow = document.createElement("span");
+    arrow.className = "e164-phone__arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    this.button.append(this.selectedFlag, arrow);
+    this.list.id = "e164-phone-country-list";
+    this.list.className = "e164-phone__list";
+    this.list.setAttribute("role", "listbox");
+    this.list.setAttribute("aria-label", "Countries and territories");
+    this.list.hidden = true;
+    const lastPreferredCode = PREFERRED_COUNTRY_CODES[PREFERRED_COUNTRY_CODES.length - 1];
+    this.countries.forEach(country => {
+      this.list.appendChild(this.createCountryOption(country));
+      if (country.code === lastPreferredCode) {
+        const divider = document.createElement("li");
+        divider.className = "e164-phone__divider";
+        divider.setAttribute("role", "separator");
+        this.list.appendChild(divider);
+      }
+    });
+    this.selector.append(this.button, this.list);
+    fieldElement.insertBefore(this.selector, input);
+  }
+  createCountryOption(country) {
+    const item = document.createElement("li");
+    item.id = `e164-phone-country-${country.code}`;
+    item.className = "e164-phone__country";
+    item.dataset.countryCode = country.code;
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", "false");
+    const name = document.createElement("span");
+    name.className = "e164-phone__country-name";
+    name.textContent = country.name;
+    const dialCode = document.createElement("span");
+    dialCode.className = "e164-phone__dial-code";
+    dialCode.textContent = `+${country.dialCode}`;
+    item.append(this.createFlag(country), name, dialCode);
+    return item;
+  }
+
+  // The code text shows only when there is no flag to show.
+  createFlag(country) {
+    const flag = document.createElement("span");
+    flag.className = "e164-phone__flag";
+    flag.setAttribute("aria-hidden", "true");
+    flag.textContent = country.code.toUpperCase();
+    const spriteIndex = FLAG_SPRITE_CODES.indexOf(country.code);
+    if (spriteIndex === -1) {
+      flag.classList.add("e164-phone__flag--missing");
+    } else {
+      flag.style.backgroundPositionY = `${spriteIndex / (FLAG_SPRITE_CODES.length - 1) * 100}%`;
+    }
+    return flag;
+  }
+
+  // CSS backgrounds don't report load errors, so the sprite URL from the
+  // stylesheet is loaded once more to find out. A sprite that fails to load
+  // switches every flag to its code.
+  checkFlagSprite() {
+    const flag = this.selectedFlag.querySelector(".e164-phone__flag");
+    if (!flag) return;
+    const spriteUrl = /url\("?(.+?)"?\)/.exec(window.getComputedStyle(flag).backgroundImage)?.[1];
+    if (!spriteUrl) return;
+    const sprite = new Image();
+    sprite.addEventListener("error", () => {
+      this.selector.classList.add("e164-phone--no-flags");
+      this.logger.log(`Unable to load flag sprite: ${spriteUrl}`);
+    });
+    sprite.src = spriteUrl;
+  }
+  setSelectedCountry(country) {
+    if (this.button.dataset.countryCode === country.code) return;
+    this.selectedCountry = country;
+    this.button.dataset.countryCode = country.code;
+    this.selectedFlag.textContent = "";
+    this.selectedFlag.appendChild(this.createFlag(country));
+    this.button.setAttribute("aria-label", `Select country. Current selection: ${country.name}, +${country.dialCode}`);
+    this.button.title = `Select country (${country.name}, +${country.dialCode})`;
+    this.list.querySelectorAll("li[data-country-code]").forEach(item => {
+      const selected = item.dataset.countryCode === country.code;
+      item.setAttribute("aria-selected", String(selected));
+      item.classList.toggle("e164-phone__country--selected", selected);
+    });
+  }
+  selectCountryManually(country) {
+    this.countryFromSupporter = true;
+    this.setSelectedCountry(country);
+    this.closeCountrySelector();
+    this.input?.focus();
+  }
+
+  // --- Selector interaction ---------------------------------------------------
+
+  addEventListeners(input) {
+    input.addEventListener("input", () => {
+      this.forgetSubmission();
+      this.updateCountryFromNumber();
+    });
+    this.button.addEventListener("click", () => {
+      if (this.list.hidden) {
+        this.openCountrySelector();
+      } else {
+        this.closeCountrySelector();
+      }
+    });
+    this.button.addEventListener("keydown", event => this.handleSelectorKeydown(event));
+    // Keeps focus on the button while an option is clicked.
+    this.list.addEventListener("mousedown", event => event.preventDefault());
+    this.list.addEventListener("click", event => {
+      const item = event.target.closest("li[data-country-code]");
+      const country = this.getCountryByCode(item?.dataset.countryCode);
+      if (country) this.selectCountryManually(country);
+    });
+    document.addEventListener("click", event => {
+      if (!this.list.hidden && !this.selector.contains(event.target)) {
+        this.closeCountrySelector();
+      }
+    });
+    this.form.onIntentSubmit.subscribe(() => this.convertForSubmission());
+    this.form.onError.subscribe(this.restoreSubmittedValue);
+    engrid_ENGrid.watchForError(this.restoreSubmittedValue);
+  }
+  handleSelectorKeydown(event) {
+    if (this.list.hidden) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) {
+        event.preventDefault();
+        this.openCountrySelector();
+      }
+      return;
+    }
+    if (event.key === "Tab") {
+      this.closeCountrySelector();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      this.closeCountrySelector(true);
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (this.highlightedCountry) {
+        this.selectCountryManually(this.highlightedCountry);
+      }
+    } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+      this.moveHighlight(event.key);
+    }
+  }
+  openCountrySelector() {
+    this.list.hidden = false;
+    this.selector.classList.add("e164-phone--open");
+    this.button.setAttribute("aria-expanded", "true");
+    this.highlightCountry(this.selectedCountry);
+  }
+  closeCountrySelector(returnFocus = false) {
+    this.list.hidden = true;
+    this.selector.classList.remove("e164-phone--open");
+    this.button.setAttribute("aria-expanded", "false");
+    this.button.removeAttribute("aria-activedescendant");
+    if (returnFocus) this.button.focus();
+  }
+  moveHighlight(key) {
+    const lastIndex = this.countries.length - 1;
+    const currentIndex = this.countries.indexOf(this.highlightedCountry || this.selectedCountry);
+    const nextIndex = key === "Home" ? 0 : key === "End" ? lastIndex : key === "ArrowDown" ? Math.min(lastIndex, currentIndex + 1) : Math.max(0, currentIndex - 1);
+    this.highlightCountry(this.countries[nextIndex]);
+  }
+  highlightCountry(country) {
+    this.highlightedCountry = country;
+    this.list.querySelectorAll(".e164-phone__country--highlighted").forEach(item => item.classList.remove("e164-phone__country--highlighted"));
+    const item = this.list.querySelector(`li[data-country-code="${country.code}"]`);
+    item?.classList.add("e164-phone__country--highlighted");
+    item?.scrollIntoView({
+      block: "nearest"
+    });
+    this.button.setAttribute("aria-activedescendant", `e164-phone-country-${country.code}`);
+  }
+
+  // --- Country ----------------------------------------------------------------
+
+  getCountryByCode(code) {
+    if (!code) return undefined;
+    return this.countries.find(country => country.code === code.toLowerCase());
+  }
+  updateCountryFromNumber() {
+    if (!this.input) return;
+    const country = this.getCountryFromCallingCode(this.input.value);
+    if (!country) return;
+    this.countryFromSupporter = true;
+    this.setSelectedCountry(country);
+  }
+  getCountryFromCallingCode(value) {
+    const internationalDigits = getInternationalDigits(value.trim()) || "";
+
+    // Calling codes are 1 to 3 digits and prefix-free, so the first match is
+    // the only one.
+    const maxLength = Math.min(3, internationalDigits.length);
+    for (let length = 1; length <= maxLength; length++) {
+      const dialCode = internationalDigits.slice(0, length);
+      if (this.selectedCountry.dialCode === dialCode) {
+        return this.selectedCountry;
+      }
+      const country = this.getCountryByCode(PRIMARY_COUNTRY_BY_DIAL_CODE[dialCode]) || this.countries.find(country => country.dialCode === dialCode);
+      if (country) return country;
+    }
+    return undefined;
+  }
+  async setCountryFromIp() {
+    let country;
+    try {
+      const response = await fetch(`https://${window.location.hostname}/cdn-cgi/trace`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const trace = await response.text();
+      const location = trace.split("\n").find(line => line.startsWith("loc="))?.slice(4);
+      country = this.getCountryByCode(location);
+    } catch (error) {
+      this.logger.log("Unable to determine phone country from IP", error);
+    }
+    country = country || this.getCountryByCode(engrid_ENGrid.getFieldValue("supporter.country"));
+    if (country && !this.countryFromSupporter) {
+      this.setSelectedCountry(country);
+    }
+  }
+
+  // --- Submission -------------------------------------------------------------
+
+  convertForSubmission() {
+    if (!this.input) return;
+    const value = this.input.value;
+    // Submit hooks can run more than once; keep what the supporter typed.
+    if (!value.trim() || value === this.convertedValue) return;
+    this.submittedValue = value;
+    this.saveSubmission({
+      pageId: this.pageId,
+      displayValue: value,
+      countryCode: this.selectedCountry.code
+    });
+    this.convertedValue = toE164(value, this.selectedCountry);
+    this.input.value = this.convertedValue;
+    this.logger.log(`Formatted phone for submission: ${this.convertedValue}`);
+  }
+  // EN reloads the page after a server-side error, with the E.164 value in
+  // the field.
+  restoreFailedSubmission() {
+    const saved = this.readSavedSubmission();
+    this.forgetSubmission();
+    if (!this.input || !saved || saved.pageId !== this.pageId) return false;
+    if (!this.submissionFailed()) return false;
+    const country = this.getCountryByCode(saved.countryCode);
+    if (country) this.setSelectedCountry(country);
+    this.input.value = saved.displayValue;
+    this.logger.log("Restored phone display value after submission error");
+    return true;
+  }
+  forgetSubmission() {
+    this.submittedValue = null;
+    this.convertedValue = null;
+    try {
+      sessionStorage.removeItem(this.storageKey);
+    } catch (_error) {
+      // Storage can be unavailable in privacy-restricted browsing contexts.
+    }
+  }
+  submissionFailed() {
+    return engrid_ENGrid.checkNested(window.EngagingNetworks, "require", "_defined", "enjs", "checkSubmissionFailed") && window.EngagingNetworks.require._defined.enjs.checkSubmissionFailed();
+  }
+  saveSubmission(submission) {
+    try {
+      sessionStorage.setItem(this.storageKey, JSON.stringify(submission));
+    } catch (error) {
+      this.logger.log("Unable to save phone display state", error);
+    }
+  }
+  readSavedSubmission() {
+    try {
+      const value = sessionStorage.getItem(this.storageKey);
+      const parsed = value ? JSON.parse(value) : null;
+      if (!parsed || typeof parsed !== "object") return null;
+      const {
+        pageId,
+        displayValue,
+        countryCode
+      } = parsed;
+      if (typeof pageId !== "string" || typeof displayValue !== "string" || typeof countryCode !== "string") {
+        return null;
+      }
+      return {
+        pageId,
+        displayValue,
+        countryCode
+      };
+    } catch (error) {
+      this.logger.log("Unable to read phone display state", error);
+      return null;
+    }
+  }
+}
 ;// CONCATENATED MODULE: ./src/scripts/event-qa-checklist-styles.ts
 // Custom properties inherit through the shadow boundary, so the panel picks up
 // the TNC theme tokens when present and falls back to their values otherwise.
@@ -35947,6 +36384,7 @@ class EventQaChecklist {
 
 
 
+
 const minimumAmount = window?.donationSettings?.minimumDonationAmount ?? 5;
 
 //Allow banner image with attribution using image block
@@ -36039,6 +36477,7 @@ const options = {
     new GenerateEmail();
     new Regive();
     new ContinueYourGift();
+    new E164Phone();
     new EventQaChecklist();
 
     // Restore donation amount from session storage if submission failed

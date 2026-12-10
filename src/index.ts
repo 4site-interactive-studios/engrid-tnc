@@ -40,6 +40,7 @@ import { SandboxWarning } from "./scripts/sandbox-warning";
 import { GenerateEmail } from "./scripts/generate-email";
 import { Regive } from "./scripts/regive";
 import { ContinueYourGift } from "./scripts/continue-your-gift";
+import { E164Phone } from "./scripts/e164-phone";
 import { EventQaChecklist } from "./scripts/event-qa-checklist";
 
 declare global {
@@ -179,6 +180,7 @@ const options: Options = {
     new GenerateEmail();
     new Regive();
     new ContinueYourGift();
+    new E164Phone();
     new EventQaChecklist();
 
     // Restore donation amount from session storage if submission failed
