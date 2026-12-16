@@ -86,7 +86,12 @@ export class GdcpManager {
     }
   }
 
-  constructor() {
+  constructor(
+    private pageDataPromise: Promise<Record<
+      string,
+      unknown
+    > | null> | null = null
+  ) {
     // Kick off the async QCB follow-up flow. We don't `await` here —
     // the rest of the constructor proceeds with the usual GDCP setup,
     // and BequestLightbox coordinates via `qcbChainDecided()`.
@@ -632,11 +637,9 @@ export class GdcpManager {
    * strictly sequentially (the next iframe is created only after the
    * previous one reaches its Thank You page), without `?chain`.
    *
-   * Asynchronous because resolving the supporter email goes through
-   * EN's async `enjs.getPageData` callback (the synchronous
-   * `getSupporterData` XHR is unreliable in modern browsers — see
-   * the comment on `resolveSupporterEmail`). The method always
-   * resolves the static `qcbChainDecided` promise on the way out so
+   * Asynchronous because resolving the supporter email requires page data
+   * when no populated email field is available. The method always resolves
+   * the static `qcbChainDecided` promise on the way out so
    * BequestLightbox can stop waiting regardless of which branch was
    * taken (skipped, errored, or completed).
    */
@@ -667,8 +670,8 @@ export class GdcpManager {
       if (!email) {
         this.logger.error(
           "Skipping QCB iframe queue: could not resolve supporter " +
-            "email. EN's `enjs.getPageData` did not return a valid " +
-            "`emailAddress`. Check that the /pagedata response on " +
+            "email. EN's /pagedata response did not contain a valid " +
+            "`emailAddress`. Check that the response on " +
             "this Thank You page contains supporter data."
         );
         return;
@@ -737,19 +740,13 @@ export class GdcpManager {
    *      email is right there with no XHR required. This is the
    *      hot path for the chained-page scenario.
    *
-   *   2. EN's async `enjs.getPageData` API — callback-based, reads
-   *      the supporter from EN's in-page data layer (the `/pagedata`
-   *      response). Used on pages where the email isn't echoed onto
-   *      a form field (typical TY page after a standalone donation).
-   *      Chosen over the synchronous `enjs.getSupporterData` because
-   *      that one's underlying XHR is set with `async: false`, which
-   *      modern browsers (Chrome, Firefox) routinely block or abort
-   *      silently in cross-origin / iframe contexts. When that
-   *      happens EN caches an empty result and every later call
-   *      returns the empty cache. `getPageData` is the well-behaved
-   *      callback-based alternative on the same data source — it
-   *      caches into `enjs._pageDataResponse` and replays for
-   *      subsequent callers, so it's reliable and idempotent.
+   *   2. The shared raw `/pagedata` response captured by the bootstrap
+   *      before QCB or Bequest submissions can replace EN's session data.
+   *      Regive uses the same response for its supporter prefill.
+   *
+   *   3. EN's async `enjs.getPageData` API on other pages, where no early
+   *      read was started. This retains support for chained page flows
+   *      without a usable email field.
    *
    * The validation regex is intentionally lenient — EN already
    * validated the email on submission, so we're just guarding
@@ -773,7 +770,7 @@ export class GdcpManager {
       const timeoutId = window.setTimeout(() => {
         this.logger.error(
           `resolveSupporterEmail: timed out after ${maxWaitMs}ms ` +
-            `waiting for EN's getPageData callback.`
+            `waiting for EN's page data.`
         );
         finish(null);
       }, maxWaitMs);
@@ -785,7 +782,21 @@ export class GdcpManager {
         return;
       }
 
-      // Source 2: EN's async getPageData (XHR-backed, cached).
+      // Source 2: the bootstrap's early raw read. Do not use EN's API after
+      // this settles, even on failure, as that would issue a second request.
+      if (this.pageDataPromise) {
+        this.pageDataPromise
+          .then((data) => {
+            const email = data?.emailAddress;
+            finish(
+              typeof email === "string" && emailRegex.test(email) ? email : null
+            );
+          })
+          .catch(() => finish(null));
+        return;
+      }
+
+      // Source 3: EN's async getPageData on pages without an early read.
       if (
         !ENGrid.checkNested(
           window.EngagingNetworks,

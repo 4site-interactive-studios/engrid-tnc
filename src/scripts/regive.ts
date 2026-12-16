@@ -3,20 +3,10 @@ import { BequestLightbox } from "./bequest-lightbox";
 import { GdcpManager } from "./gdcp/gdcp-manager";
 
 /**
- * Loading flow: the Regive script tag is deliberately absent from the
- * Thank You page in EN — it is injected here, immediately on load, but
- * the Regive UI stays visually hidden (`body[data-engrid-regive-hidden="true"]`)
- * while `GdcpManager.qcbChainDecided()` and `BequestLightbox.settled()`
- * resolve. Regive creates its iframe the moment it initializes, and EN
- * drops records when iframes in different frames submit simultaneously,
- * so its UI must not appear while QCB iframes are in flight or the
- * bequest modal is open.
- *
- * Once both settle, a hidden iframe loads a chained EN page
- * ({@link Regive.chainWarmupUrl}) before Regive is revealed: a chained
- * page load refreshes EN's supporter session server-side, and we
- * observed a chained page elsewhere in the flow restoring Regive's
- * ability to submit — this reproduces that refresh deliberately.
+ * Regive creates its iframe as soon as it initializes, so the top-level
+ * Thank You page injects it only after the QCB queue and bequest lightbox
+ * finish. Its chain="false" form receives the supporter response captured
+ * before those flows began, rather than relying on EN's mutated session.
  */
 export class Regive {
   private logger: EngridLogger = new EngridLogger(
@@ -29,96 +19,61 @@ export class Regive {
   private static readonly scriptUrl =
     "https://aaf1a18515da0e792f78-c27fdabe952dfc357fe25ebf5c8897ee.ssl.cf5.rackcdn.com/2246/regive.js";
 
-  /**
-   * Chained EN page loaded in a hidden iframe after the QCB queue and
-   * bequest lightbox settle, to refresh the supporter session before
-   * Regive is revealed.
-   */
-  private static readonly chainWarmupUrl =
-    "https://preserve.nature.org/page/201716/data/1?chain";
-
-  /** How long to wait for the warm-up iframe before revealing anyway. */
-  private static readonly warmupTimeoutMs = 15000;
+  private static readonly prefillFields = [
+    "firstName",
+    "lastName",
+    "emailAddress",
+    "address1",
+    "address2",
+    "city",
+    "region",
+    "postcode",
+    "country",
+    "phoneNumber2",
+  ];
 
   private static readonly thanksDuration = 6000;
 
   private readonly lightbox: HTMLElement | null = null;
   private bound = false;
 
-  constructor() {
+  constructor(
+    private pageDataPromise: Promise<Record<
+      string,
+      unknown
+    > | null> | null = null
+  ) {
     this.lightbox = document.querySelector<HTMLElement>(".tnc-regive-lightbox");
     this.moveInlineAsk();
-    this.listenForLightbox();
+
+    const embedded = this.isEmbedded();
+    if (!embedded && !document.querySelector("regive")) return;
+
+    this.listenForMessages();
+    if (this.lightbox) {
+      this.bindControls();
+      document.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key === "Escape") this.dismiss();
+      });
+    }
 
     // The Thank You page inside the Regive iframe (reached after a Regive
     // submission) needs the bundle immediately to report the result to its
-    // parent; the queue, bequest lightbox and warm-up are top-level concerns.
-    if (this.isEmbedded()) {
+    // parent; the queue and bequest lightbox are top-level concerns.
+    if (embedded) {
       this.activate("embedded page");
       return;
     }
 
-    if (!document.querySelector("regive")) return;
-
-    ENGrid.setBodyData("regive-hidden", "true");
-    this.activate("immediately, visually hidden");
-    this.revealWhenWarm();
-  }
-
-  /**
-   * Wait for the QCB queue and the bequest lightbox to settle, load the
-   * chain warm-up iframe, then reveal the Regive UI.
-   */
-  private revealWhenWarm(): void {
     GdcpManager.qcbChainDecided()
       .then(() => BequestLightbox.settled())
-      .then(() => this.loadWarmupIframe())
-      .then(() => {
-        ENGrid.setBodyData("regive-hidden", "false");
-        this.logger.log("Regive revealed.");
-      });
-  }
-
-  /**
-   * Load the chain warm-up page in a hidden iframe. Resolves on `load`,
-   * but also on error or after {@link Regive.warmupTimeoutMs} — a stuck
-   * warm-up must not keep Regive hidden forever.
-   */
-  private loadWarmupIframe(): Promise<void> {
-    return new Promise((resolve) => {
-      const iframe = document.createElement("iframe");
-      iframe.src = Regive.chainWarmupUrl;
-      iframe.style.display = "none";
-
-      let settled = false;
-      const finish = (reason: string) => {
-        if (settled) return;
-        settled = true;
-        this.logger.log(`Chain warm-up iframe ${reason}.`);
-        resolve();
-      };
-
-      iframe.addEventListener("load", () => finish("loaded"));
-      iframe.addEventListener("error", () => finish("failed to load"));
-      window.setTimeout(
-        () => finish(`timed out after ${Regive.warmupTimeoutMs}ms`),
-        Regive.warmupTimeoutMs
+      .then(() =>
+        this.activate("QCB iframe queue and bequest lightbox settled")
       );
-      document.body.appendChild(iframe);
-    });
   }
 
   private activate(reason: string): void {
     if (!document.querySelector("regive")) return;
-    // A surviving template script tag means Regive already self-initialized
-    // ungated; injecting again would double-init it.
-    if (document.querySelector("script[src*='regive']")) {
-      this.logger.log(
-        "Regive script is already on the page. It should be removed from " +
-          "the Thank You page in EN — the theme controls activation."
-      );
-      return;
-    }
     this.logger.log(`Activating Regive: ${reason}.`);
     const script = document.createElement("script");
     // Regive detects debug mode from its own script src.
@@ -156,31 +111,58 @@ export class Regive {
     // The code block the tag came from is left in place: EN gives code blocks
     // no margin or padding, so an emptied one renders at zero height.
     rule.insertAdjacentElement("beforebegin", wrapper);
-    this.logger.log("Moved the Regive ask above the rule in the thank-you copy");
+    this.logger.log(
+      "Moved the Regive ask above the rule in the thank-you copy"
+    );
   }
 
-  private listenForLightbox(): void {
-    if (!this.lightbox) return;
-
-    // The banner's close controls live inside a same-origin iframe built from
-    // a <template>, so scripts inside it never execute — the parent has to
-    // bind them once the child announces "loaded". The up-front bindControls
-    // call covers the race where Regive rendered before this listener.
+  private listenForMessages(): void {
     window.addEventListener("message", (event: MessageEvent) => {
       switch (this.regiveAction(event.data)) {
+        case "ready":
+          void this.sendPrefill(event);
+          break;
         case "loaded":
-          this.bindControls();
+          // The close controls live inside a same-origin iframe built from a
+          // <template>, so their scripts never execute and the parent binds them.
+          if (this.lightbox) this.bindControls();
           break;
         case "success":
-          this.dismissAfterThanks();
+          if (this.lightbox) this.dismissAfterThanks();
           break;
       }
     });
-    this.bindControls();
+  }
 
-    document.addEventListener("keydown", (event: KeyboardEvent) => {
-      if (event.key === "Escape") this.dismiss();
+  private async sendPrefill(event: MessageEvent): Promise<void> {
+    const iframe = Array.from(
+      document.querySelectorAll<HTMLIFrameElement>(
+        ".regive-container iframe.regive-iframe"
+      )
+    ).find((frame) => frame.contentWindow === event.source);
+    if (!iframe) return;
+
+    const targetOrigin = new URL(iframe.src).origin;
+    if (targetOrigin === "null" || event.origin !== targetOrigin) return;
+
+    const pageData = await this.pageDataPromise;
+    if (!pageData) {
+      this.logger.error("No supporter page data available for Regive prefill.");
+      return;
+    }
+
+    const value: Record<string, string> = {};
+    Regive.prefillFields.forEach((field) => {
+      const fieldValue = pageData[field];
+      value[`supporter.${field}`] =
+        typeof fieldValue === "string" ? fieldValue : "";
     });
+
+    (event.source as Window).postMessage(
+      { sender: "regive", action: "prefill", value },
+      targetOrigin
+    );
+    this.logger.log("Sent supporter prefill to Regive.");
   }
 
   private regiveAction(data: unknown): string | null {

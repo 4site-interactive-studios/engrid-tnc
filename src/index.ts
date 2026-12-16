@@ -150,6 +150,34 @@ const options: Options = {
     ) {
       new DonationLightboxForm(DonationAmount, DonationFrequency, App);
     }
+    // Capture the original supporter response before QCB or Bequest submissions
+    // can replace EN's session with email-only data. GDCP and Regive share this
+    // promise so the page makes only one request.
+    const pageDataPromise =
+      ENGrid.isThankYouPage() && window.self === window.top
+        ? fetch(`${window.location.pathname}/pagedata`)
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error(`Page data request failed: ${response.status}`);
+              }
+              return response.json();
+            })
+            .then((data: unknown) => {
+              if (
+                typeof data !== "object" ||
+                data === null ||
+                Array.isArray(data)
+              ) {
+                return null;
+              }
+              return data as Record<string, unknown>;
+            })
+            .catch((error) => {
+              console.error("Could not read EN page data.", error);
+              return null;
+            })
+        : null;
+
     // Iframe Queue — opt-in ENgrid component. Constructed explicitly
     // here so the singleton (and its embedded-mode `message` listener,
     // active on the QCB iframe pages which load this same TNC bundle)
@@ -163,7 +191,7 @@ const options: Options = {
     new BequestLightbox();
     new Tooltip();
     new IHMO();
-    new GdcpManager();
+    new GdcpManager(pageDataPromise);
     new Quiz();
     new GroupQuiz();
     trackUrlParams();
@@ -177,7 +205,7 @@ const options: Options = {
     new MultistepForm();
     new SandboxWarning();
     new GenerateEmail();
-    new Regive();
+    new Regive(pageDataPromise);
     new ContinueYourGift();
     new EventQaChecklist();
 
